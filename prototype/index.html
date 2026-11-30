@@ -373,7 +373,8 @@ img.shot.ld{animation:shimmer 1.6s ease-in-out infinite}
 /* ---------- ?demo: embedded mini demo for the landing page ---------- */
 body.demo{padding:0;background:transparent}
 body.demo>.top,body.demo>main{display:none}
-.dm{display:grid;grid-template-rows:1fr auto;height:100vh;gap:10px;padding:0}
+.dm{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;height:100vh;gap:10px;padding:0}
+.dm>*{min-width:0}
 .dm-stage{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,var(--ph1),var(--ph2))}
 .dm-stage .live{position:absolute;inset:0}
 .dm-cap{position:absolute;left:12px;right:12px;bottom:12px;background:var(--scrim);color:var(--on-scrim);border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px}
