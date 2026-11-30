@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ImaginePPL · imagination life is your animation</title>
+<meta name="description" content="ImaginePPL is a social app where everyone is a 3D animated avatar. Type a status and your avatar acts it out.">
+<meta property="og:title" content="ImaginePPL · imagination life is your animation">
+<meta property="og:description" content="Type a status. Your 3D avatar acts it out. Your friends see it in their feed.">
+<meta property="og:type" content="website">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FF5C7A'/%3E%3Ccircle cx='23' cy='28' r='5' fill='%23fff'/%3E%3Ccircle cx='41' cy='28' r='5' fill='%23fff'/%3E%3Cpath d='M20 40q12 10 24 0' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ground:#F0EDF6; --ground-2:#E5E0EF; --card:#FFFFFF; --ink:#1C1730; --ink-2:#565070; --line:#D5CFE2;
+  --coral:#FF5C7A; --coral-text:#C8244A; --amber:#FFB23E; --mint:#26B892;
+  --btn-bg:#2A1B4C; --btn-fg:#FFFFFF;
+  --ring:conic-gradient(from 210deg,#FF5C7A,#FFB23E,#26B892,#FF5C7A);
+  --f-display:"Fredoka","Nunito Sans",system-ui,sans-serif;
+  --f-ui:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --ground:#110E1A; --ground-2:#1A1627; --card:#171324; --ink:#EFEBFA; --ink-2:#A8A1BE; --line:#2C2740;
+  --coral:#FF6F8A; --coral-text:#FF8FA6; --amber:#FFC15E; --mint:#3FD6B1;
+  --btn-bg:#F1ECFF; --btn-fg:#1B1430; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--f-ui);font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;border-radius:8px;z-index:50}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:-.02em;text-decoration:none}
+.logo span{color:var(--coral-text)}
+.nav nav{display:flex;gap:6px;align-items:center}
+.nav nav a{text-decoration:none;font-weight:700;font-size:15px;color:var(--ink-2);padding:8px 12px;border-radius:999px}
+.nav nav a:hover{background:var(--ground-2);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;min-height:48px;font:inherit;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;background:var(--btn-bg);color:var(--btn-fg)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.nav .btn{min-height:40px;padding:8px 16px;font-size:15px}
+@media (max-width:640px){.nav nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:center;padding-block:56px 40px}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--coral-text);margin-bottom:14px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+h1 em{font-style:normal;background:var(--ring);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:20px;color:var(--ink-2);max-width:34ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.demo{position:relative}
+.demo .frame{width:100%;aspect-ratio:9/13;max-height:640px;border:0;border-radius:28px;background:var(--card);box-shadow:0 30px 60px -30px rgba(42,27,76,.45)}
+.demo .note{font-size:13px;color:var(--ink-2);text-align:center;margin:10px 0 0}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-block-start:36px}.demo .frame{aspect-ratio:3/4}}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;line-height:1.05;margin:0 0 12px}
+.sub{color:var(--ink-2);max-width:60ch;margin:0 0 32px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.card .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ring);color:#fff;font-weight:800;margin-bottom:12px}
+.card h3{font-family:var(--f-display);font-weight:600;font-size:22px;margin:0 0 6px}
+.card p{margin:0;color:var(--ink-2)}
+.chip{display:inline-block;background:var(--ground-2);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;color:var(--ink-2);margin:10px 6px 0 0}
+.style h3{margin-bottom:4px}
+.style .sw{height:90px;border-radius:14px;margin-bottom:14px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
+.why ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.why li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.why li b{display:block;font-size:18px}
+.why li span{color:var(--ink-2)}
+
+/* waitlist */
+.wl{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px;align-items:center}
+@media (max-width:860px){.wl{grid-template-columns:1fr}}
+.wl form{display:grid;gap:12px}
+.wl label{font-weight:700;font-size:14px}
+.wl input[type=email],.wl input[type=text]{width:100%;font:inherit;font-size:17px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--ground);color:var(--ink);margin-top:4px}
+.wl .consent{font-size:13px;color:var(--ink-2);margin:0}
+.wl .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.wl .msg{font-weight:700;margin:0;min-height:1.5em}
+.wl .msg.ok{color:var(--mint)}.wl .msg.err{color:var(--coral-text)}
+
+footer{padding:32px 0 48px;color:var(--ink-2);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="ImaginePPL home">Imagine<span>PPL</span></a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#why">Why now</a>
+      <a href="prototype/">Prototype</a>
+      <a class="btn" href="#waitlist">Join the waitlist</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <div>
+      <span class="eyebrow">A social app where everyone is an avatar</span>
+      <h1>imagination life is your <em>animation</em></h1>
+      <p class="lede">Type what you're doing. Your 3D avatar acts it out, with the mood, the place, the food and the friends, and your friends see it in their feed.</p>
+      <div class="cta">
+        <a class="btn" href="#waitlist">Join the waitlist</a>
+        <a class="btn ghost" href="prototype/">Open the prototype</a>
+      </div>
+    </div>
+    <div class="demo">
+      <iframe class="frame" src="prototype/?demo" title="Live demo: type a status and the avatar animates" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+      <p class="note">Live demo. Type a status or tap an example, then drag the avatar to turn it.</p>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">Posting a photo means you have to be somewhere photogenic. On ImaginePPL, a sentence is enough.</p>
+      <div class="grid3">
+        <div class="card"><span class="n">1</span><h3>Make your avatar</h3><p>Start from a selfie and get a 3D character that looks like you, in your own clothes and your own hair.</p></div>
+        <div class="card"><span class="n">2</span><h3>Type a status</h3><p>"Ramen in Kyoto, so happy." In English or Hebrew. ImaginePPL reads the mood, the action, the place and who you're with.</p></div>
+        <div class="card"><span class="n">3</span><h3>Watch it come alive</h3><p>Your avatar acts it out in a short animated scene. Post it to your feed or stories, and tag friends so their avatars join in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="styles">
+    <div class="wrap">
+      <h2>One you, four styles</h2>
+      <p class="sub">The same character in every style, so your profile always looks like you.</p>
+      <div class="grid4">
+        <div class="card style"><div class="sw" style="background:linear-gradient(135deg,#FFB23E,#FF5C7A)"></div><h3>3D cartoon</h3><p>Film-style 3D</p></div>
+        <div class="card style"><div class="sw" style="background:repeating-radial-gradient(circle at 30% 30%,#1C1730 0 2px,#FFE36E 2px 7px)"></div><h3>Comic</h3><p>Ink and halftone</p></div>
+        <div class="card style"><div class="sw" style="background:linear-gradient(135deg,#F6EBDD,#B9D7E8)"></div><h3>Hand-drawn</h3><p>Pencil and watercolor</p></div>
+        <div class="card style"><div class="sw" style="background:linear-gradient(135deg,#120B2E,#7B2FF7 60%,#00E5FF)"></div><h3>Cyberpunk</h3><p>Neon city</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap why">
+      <div>
+        <h2>Why now</h2>
+        <p class="sub">Until recently, animating a personal character for every post would have needed a studio. Generative AI has changed that.</p>
+        <span class="chip">Text → animation</span><span class="chip">Image → 3D</span><span class="chip">On-device first</span>
+      </div>
+      <ul>
+        <li><b>Status is the lightest kind of post</b><span>Anyone can write a sentence, and no camera or makeup is needed.</span></li>
+        <li><b>Avatars are already identity</b><span>People already use avatars on Bitmoji and Zepeto. ImaginePPL makes the avatar the whole feed, not a sticker.</span></li>
+        <li><b>Privacy by design</b><span>Your avatar stands in for your face. Simple statuses are understood on your device, and AI is used only when it's needed.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="waitlist">
+    <div class="wrap">
+      <div class="wl">
+        <div>
+          <h2>Be first in the feed</h2>
+          <p class="sub" style="margin-bottom:0">Join the waitlist for early access. We'll email you when the beta opens, and only then.</p>
+        </div>
+        <form id="wlForm" novalidate>
+          <label>Email<input type="email" name="email" id="wlEmail" required autocomplete="email" inputmode="email" maxlength="254"></label>
+          <label>First name <span style="font-weight:400;color:var(--ink-2)">(optional)</span><input type="text" name="name" autocomplete="given-name" maxlength="60"></label>
+          <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn" type="submit" id="wlBtn">Join the waitlist</button>
+          <p class="consent">By joining you agree to get emails about the ImaginePPL launch. You can unsubscribe any time. See the <a href="privacy.html">privacy notice</a>.</p>
+          <p class="msg" id="wlMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 ImaginePPL</span>
+    <span><a href="prototype/">Prototype</a> · <a href="privacy.html">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+/* Waitlist: posts to the MailerLite hosted-form endpoint. Only the public form URL lives here, never an API key.
+   Until WAITLIST_URL is set, the form says the list isn't open yet. */
+(() => {
+  const WAITLIST_URL = ''; // e.g. https://assets.mailerlite.com/jsonp/<account>/forms/<form>/subscribe
+  const f = document.getElementById('wlForm'), msg = document.getElementById('wlMsg'), btn = document.getElementById('wlBtn');
+  const say = (t, cls) => { msg.textContent = t; msg.className = 'msg ' + (cls || ''); };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (f.website.value) return; // honeypot: bots fill it, people never see it
+    const email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Please enter a valid email.', 'err'); f.email.focus(); return; }
+    if (!WAITLIST_URL) { say('The waitlist opens in a few days. Please check back soon.', 'err'); return; }
+    btn.disabled = true; say('Joining…');
+    try {
+      const body = new FormData(); body.append('fields[email]', email);
+      if (f.name.value.trim()) body.append('fields[name]', f.name.value.trim().slice(0, 60));
+      body.append('ml-submit', '1'); body.append('anticsrf', 'true');
+      const r = await fetch(WAITLIST_URL, { method: 'POST', body });
+      if (!r.ok) throw new Error(r.status);
+      f.reset(); say('Almost there. Check your inbox to confirm your email.', 'ok');
+    } catch (err) { say('Something went wrong. Please try again in a minute.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
