@@ -60,6 +60,14 @@ h1 em{font-style:normal;background:var(--ring);-webkit-background-clip:text;back
 .demo .note{font-size:13px;color:var(--ink-2);text-align:center;margin:10px 0 0}
 @media (max-width:860px){.hero{grid-template-columns:1fr;padding-block-start:36px}.demo .frame{aspect-ratio:3/4}}
 
+/* moments gallery */
+.moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+@media (max-width:860px){.moments{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.mo{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.mo iframe{display:block;width:100%;aspect-ratio:3/4;border:0;background:linear-gradient(135deg,var(--ground-2),var(--ground))}
+.mo figcaption{padding:12px 14px 14px;font-weight:700;font-size:15px;line-height:1.35}
+.mo figcaption small{display:block;font-weight:600;font-size:13px;color:var(--ink-2);margin-top:4px}
+
 /* sections */
 section{padding:56px 0;border-top:1px solid var(--line)}
 h2{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;line-height:1.05;margin:0 0 12px}
@@ -102,6 +110,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="ImaginePPL home">Imagine<span>PPL</span></a>
     <nav aria-label="Main">
+      <a href="#moments">Moments</a>
       <a href="#how">How it works</a>
       <a href="#why">Why now</a>
       <a href="prototype/">Prototype</a>
@@ -122,10 +131,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
     </div>
     <div class="demo">
-      <iframe class="frame" src="prototype/?demo&v=2" title="Live demo: type a status and the avatar animates" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+      <iframe class="frame" src="prototype/?demo&v=3" title="Live demo: type a status and the avatar animates" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
       <p class="note">Live demo. Type a status or tap an example, then drag the avatar to turn it.</p>
     </div>
   </div>
+
+  <section id="moments" aria-labelledby="moments-h">
+    <div class="wrap">
+      <h2 id="moments-h">One sentence, one scene</h2>
+      <p class="sub">Four real statuses, each turned into a short animated moment. They play on their own; drag one to turn the avatar. You can try them in the demo above too.</p>
+      <ul class="moments">
+        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=1&amp;v=3" title="The avatar, bored at home, climbs up a wall" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Bored at home, literally climbing the walls”<small>Climbs the wall, pulls a silly face, slides back down</small></figcaption></figure></li>
+        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=2&amp;v=3" title="The avatar sits in bed with a cold, a red nose and tissues" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Not feeling well, got a cold”<small>In bed with a red nose, tissues everywhere</small></figcaption></figure></li>
+        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=3&amp;v=3" title="The avatar in a graduation gown jumps and throws the cap, with confetti" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Finished my last exam of the degree, so happy!”<small>Gown on, cap in the air, confetti</small></figcaption></figure></li>
+        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=4&amp;v=3" title="The avatar daydreams, with thought bubbles of a Thai beach, a temple and palm trees" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Dreaming about my next vacation in Thailand”<small>A beach, a temple and palm trees float by</small></figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
 
   <section id="how">
     <div class="wrap">

@@ -370,6 +370,12 @@ img.shot.ld{animation:shimmer 1.6s ease-in-out infinite}
   img.shot.ld,.steps .wait{animation:none}
 }
 
+/* ---------- public copy is English only ---------- */
+.he{display:none!important}
+.en-intro{font-size:16px;color:var(--ink-2);margin:0;max-width:62ch}
+.jump-lane .jl{font-size:14px;font-weight:700;color:var(--ink-2);margin:0 0 6px}
+.guide .eyebrow{font-family:var(--f-display)}
+
 /* ---------- ?demo: embedded mini demo for the landing page ---------- */
 body.demo{padding:0;background:transparent}
 body.demo>.top,body.demo>main{display:none}
@@ -385,6 +391,9 @@ body.demo>.top,body.demo>main{display:none}
 .dm-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .dm-chips button{flex:none;white-space:nowrap;background:var(--ground-2);color:var(--ink-2);font-size:13px;padding:6px 12px}
 .dm-no3d{display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:var(--ink-2)}
+body.card .dm{grid-template-rows:1fr}
+body.card .dm-stage{border-radius:0}
+body.card .dm-cap{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -450,27 +459,27 @@ const PEOPLE = {
             hair:{ type:'straight', base:'#2B1A11', hi:'#6A4A8A', len:.9 }, outfit:'brownls', acc:{ shades:true, gold:true, bag:true },
             role:'Creator & influencer', bio:'Creator and influencer\nNew content every day', stats:['412','48.2K','389'] },
 };
-const MOODS = { happy:['Happy','😄'], laughing:['Laughing','😂'], chill:['Chill','😌'], tired:['Tired','😴'], surprised:['Amazed','😮'], inlove:['In love','😍'], sad:['Down','😢'] };
-const ACTIONS = { waving:['Hanging out','👋'], studying:['Studying','📚'], singing:['Singing','🎤'], dancing:['Dancing','💃'], traveling:['Exploring','📸'], coffee:['Coffee break','☕'], eating:['Eating','🍽️'], hiking:['Hiking','🥾'], coding:['Coding','💻'], presenting:['Presenting','📊'], selfie:['Filming','🤳'] };
+const MOODS = { happy:['Happy','😄'], laughing:['Laughing','😂'], chill:['Chill','😌'], tired:['Tired','😴'], surprised:['Amazed','😮'], inlove:['In love','😍'], sad:['Down','😢'], sick:['Sick','🤧'], bored:['Bored','🥱'] };
+const ACTIONS = { waving:['Hanging out','👋'], studying:['Studying','📚'], singing:['Singing','🎤'], dancing:['Dancing','💃'], traveling:['Exploring','📸'], coffee:['Coffee break','☕'], eating:['Eating','🍽️'], hiking:['Hiking','🥾'], coding:['Coding','💻'], presenting:['Presenting','📊'], selfie:['Filming','🤳'], climbing:['Climbing the walls','🧗'], lying:['Sick in bed','🛌'], celebrating:['Celebrating','🎓'], daydreaming:['Daydreaming of a vacation','💭'] };
 const FOODS = { none:['Nothing','·'], ramen:['Ramen','🍜'], sushi:['Sushi','🍣'], pizza:['Pizza','🍕'], burger:['Burger','🍔'] };
-const LOCS = { studio:['Home','home'], japan:['Kyoto, Japan','Kyoto'], karaoke:['Karaoke bar','the karaoke bar'], library:['Uni library','the library'], beach:['Beach','the beach'], cafe:['Café','the café'], festival:['Festival','a festival'], forest:['Forest trail','the forest'], party:['Party','a party'], office:['Office tower','the office'], startup:['Startup HQ','the startup'], kidsparty:['Kids’ party','a kids’ party'], creator:['Creator deck','the creator deck'], bus:['City bus','the bus'], boardwalk:['Boardwalk','the boardwalk'] };
-const OUTFITS = { butterfly:'Butterfly set', casual:'Jeans & tee', kimono:'Kimono', hoodie:'Hoodie', summer:'Summer dress', festival:'Festival' };
+const LOCS = { studio:['Home','home'], japan:['Kyoto, Japan','Kyoto'], karaoke:['Karaoke bar','the karaoke bar'], library:['Uni library','the library'], beach:['Beach','the beach'], cafe:['Café','the café'], festival:['Festival','a festival'], forest:['Forest trail','the forest'], party:['Party','a party'], office:['Office tower','the office'], startup:['Startup HQ','the startup'], kidsparty:['Kids’ party','a kids’ party'], creator:['Creator deck','the creator deck'], bus:['City bus','the bus'], boardwalk:['Boardwalk','the boardwalk'], bedroom:['Bedroom','my bedroom'], graduation:['Graduation day','graduation'] };
+const OUTFITS = { butterfly:'Butterfly set', casual:'Jeans & tee', kimono:'Kimono', hoodie:'Hoodie', summer:'Summer dress', festival:'Festival', gown:'Grad gown', pajamas:'Pajamas' };
 const STYLES = { pixar:['3D cartoon','Film-style 3D'], comic:['Comic','Ink and halftone'], sketch:['Hand-drawn','Pencil and watercolor'], cyber:['Cyberpunk','Neon city'] };
 const LOOKS = { curly:['Loose curls','➰'], bun:['Curly bun','🎀'], braids:['Braids','🪢'], bob:['Curly bob','✂️'] };
 const FANTASY = { none:['Just me','🙂'], fairy:['Fairy','🧚'], superhero:['Superhero','🦸'], mermaid:['Mermaid','🧜'] };
 /* example prompts that change the look or turn me into someone else */
 const TRY = [
-  { he:'אספתי קוקו ושמתי משקפיים, לומדת למבחן', look:'bun', icon:'🎀', st:{ mood:'chill', action:'studying', outfit:'hoodie' }, loc:'library', note:'קוקו תלתלים + משקפיים' },
-  { he:'עשיתי צמות ויצאתי לפסטיבל', look:'braids', icon:'🪢', st:{ mood:'happy', action:'dancing', outfit:'festival' }, loc:'festival', note:'צמות' },
-  { he:'הסתפרתי קארה! קפה עם ניקו', look:'bob', icon:'✂️', st:{ mood:'happy', action:'coffee', outfit:'butterfly' }, loc:'cafe', with:['nico'], note:'קארה מתולתל' },
-  { he:'באוטובוס לעבודה, ג׳ינס וטישרט לבנה', outfit:'casual', icon:'🚌', st:{ mood:'happy', action:'waving', outfit:'casual' }, loc:'bus', note:'ג׳ינס וטישרט' },
-  { he:'היום אני מרגישה כמו פיה', fantasy:'fairy', icon:'🧚', st:{ mood:'inlove', action:'waving', outfit:'butterfly' }, loc:'forest', note:'פית פרפרים' },
-  { he:'גיבורת-על של הספרייה, מסיימת פרויקט', fantasy:'superhero', icon:'🦸', st:{ mood:'happy', action:'studying' }, loc:'library', note:'גיבורת-על' },
-  { he:'בת ים בחוף עם ג׳ונו', fantasy:'mermaid', icon:'🧜', st:{ mood:'laughing', action:'waving', outfit:'summer' }, loc:'beach', with:['juno'], note:'בת ים' },
+  { he:'אספתי קוקו ושמתי משקפיים, לומדת למבחן', en:'Hair up in a bun and glasses on, studying for an exam', look:'bun', icon:'🎀', st:{ mood:'chill', action:'studying', outfit:'hoodie' }, loc:'library', note:'קוקו תלתלים + משקפיים' },
+  { he:'עשיתי צמות ויצאתי לפסטיבל', en:'Braided my hair and went to a festival', look:'braids', icon:'🪢', st:{ mood:'happy', action:'dancing', outfit:'festival' }, loc:'festival', note:'צמות' },
+  { he:'הסתפרתי קארה! קפה עם ניקו', en:'Got a bob haircut! Coffee with Nico', look:'bob', icon:'✂️', st:{ mood:'happy', action:'coffee', outfit:'butterfly' }, loc:'cafe', with:['nico'], note:'קארה מתולתל' },
+  { he:'באוטובוס לעבודה, ג׳ינס וטישרט לבנה', en:'On the bus in jeans and a white tee', outfit:'casual', icon:'🚌', st:{ mood:'happy', action:'waving', outfit:'casual' }, loc:'bus', note:'ג׳ינס וטישרט' },
+  { he:'היום אני מרגישה כמו פיה', en:'Today I feel like a fairy', fantasy:'fairy', icon:'🧚', st:{ mood:'inlove', action:'waving', outfit:'butterfly' }, loc:'forest', note:'פית פרפרים' },
+  { he:'גיבורת-על של הספרייה, מסיימת פרויקט', en:'Library superhero, finishing a project', fantasy:'superhero', icon:'🦸', st:{ mood:'happy', action:'studying' }, loc:'library', note:'גיבורת-על' },
+  { he:'בת ים בחוף עם ג׳ונו', en:'Mermaid at the beach with Juno', fantasy:'mermaid', icon:'🧜', st:{ mood:'laughing', action:'waving', outfit:'summer' }, loc:'beach', with:['juno'], note:'בת ים' },
 ];
 const FRIENDS = ['nico','juno','zara'];
 /* the outfit from the user's photo is the default; only Japan dresses you automatically (the original brief) */
-const AUTO_OUTFIT = { japan:'kimono' };
+const AUTO_OUTFIT = { japan:'kimono', graduation:'gown', bedroom:'pajamas' };
 const baseOutfit = loc => AUTO_OUTFIT[loc] || PEOPLE.koralz.outfit;
 const FR_OUTFIT = { nico: { office:'blazer' } };
 
@@ -502,7 +511,10 @@ const LEX = [
   ['location','library',['library','ספריה','ספרייה']], ['location','beach',['beach','sea','ocean','חוף','ים']],
   ['location','cafe',['cafe','café','קפה']], ['location','festival',['festival','concert','פסטיבל','הופעה','מופע']],
   ['location','forest',['forest','nature','mountain','woods','trail','טבע','יער','הר','הרים','גולן','מדבר']],
-  ['location','party',['party','club','rave','מסיבה','מסיבת','מועדון']], ['location','studio',['home','bed','couch','בית','מיטה','ספה']],
+  ['location','party',['party','club','rave','מסיבה','מסיבת','מועדון']], ['location','studio',['home','couch','בית','ספה']], ['location','bedroom',['bedroom','bed','מיטה','במיטה']],
+  ['action','celebrating',['graduat','degree','diploma','commencement','תואר','בוגר','בוגרת','טקס','תעודה']],
+  ['action','daydreaming',['dream','daydream','fantasiz','חולם','חולמת','לחלום','חלום']],
+  ['action','climbing',['climb','walls','מטפס','מטפסת','לטפס','קירות']], ['action','lying',['lying','resting','tucked','שוכב','שוכבת','שמיכה']],
   ['action','studying',['study','studying','exam','test','homework','learn','לומד','לומדת','ללמוד','מבחן','בחינה','שיעורי','לימודים']],
   ['action','singing',['sing','singing','karaoke','שר','שרה','שירה','קריוקי','מיקרופון']], ['action','dancing',['dance','dancing','רוקד','רוקדת','ריקוד','לרקוד']],
   ['action','traveling',['trip','travel','exploring','tour','vacation','טיול','מטייל','מטיילת','חופשה','נופש']],
@@ -513,13 +525,15 @@ const LEX = [
   ['mood','chill',['chill','relax','calm','רגוע','רגועה','מנוחה']], ['mood','tired',['tired','exhausted','sleepy','עייף','עייפה','עייפות','עייפ','מתה']],
   ['mood','surprised',['wow','amazed','surprised','shocked','מופתע','מופתעת','וואו','מדהים']], ['mood','inlove',['love','crush','romantic','מאוהב','מאוהבת','אהבה','רומנטי']],
   ['mood','sad',['sad','upset','cry','עצוב','עצובה','בוכה','מבואס','מבואסת']],
+  ['mood','sick',['sick','cold','fever','sneez','tissue','runny','unwell','חולה','חולים','מצונן','מצוננת','שפעת','נזלת','צינון','טישו']],
+  ['mood','bored',['bored','boring','meh','משועמם','משועממת','שעמום','משעמם','משעממת']],
   ['outfit','kimono',['kimono','קימונו']], ['outfit','hoodie',['hoodie','sweatshirt','קפוצון','סווטשירט']], ['outfit','summer',['dress','sundress','שמלה']], ['outfit','butterfly',['butterfly','פרפרים','פרפר']],
   ['with','nico',['nico','ניקו']], ['with','juno',['juno','juno','ג׳ונו','ג׳ונו']], ['with','zara',['zara','זארה']],
   ['location','office',['office','work','משרד','במשרד']], ['location','startup',['startup','founder','סטארטאפ','סטארט','יזמית','יזם']],
   ['location','kidsparty',['kids','birthday','ילדים','יומולדת','הפעלה','מפעילה']], ['location','creator',['content','reel','tiktok','influencer','תוכן','ריל','טיקטוק','משפיענית']],
   ['location','bus','bus,אוטובוס,נסיעה'.split(',')], ['location','boardwalk',['boardwalk','sunset','טיילת','שקיעה']],
   ['action','presenting',['present','presenting','meeting','pitch','מציג','מציגה','מצגת','פגישה','פיץ']], ['action','selfie',['selfie','filming','vlog','סלפי','מצלמת','מצלם']],
-  ['outfit','casual',['jeans','tee','tshirt','טישרט','טי']],
+  ['outfit','casual',['jeans','tee','tshirt','טישרט','טי']], ['outfit','gown',['gown','robe','גלימה']], ['outfit','pajamas',['pajama','pyjama','pj']],
   ['look','bun',['bun','ponytail','updo','glasses','קוקו','פקעת','משקפיים']], ['look','braids',['braid','braids','plait','צמות','צמה','קלעתי']],
   ['look','bob',['bob','haircut','קארה','בוב','הסתפרתי','תספורת']], ['look','curly',['loose','פזור','פזורים','פיזרתי']],
   ['fantasy','fairy',['fairy','fairies','wings','פיה','פייה','פיות','כנפיים']], ['fantasy','superhero',['superhero','supergirl','superwoman','hero','גיבורת','גיבורה','סופרוומן','סופרגירל']],
@@ -542,10 +556,15 @@ function parseLocal(text) {
   }
   if (/בת[\s-]?ים|mermaid/i.test(text)) out.fantasy = 'mermaid';
   if (/ג['׳]?ינס|jeans|t-shirt/i.test(text) && !out.outfit) out.outfit = 'casual';
+  if (/פיג['׳]?מה/.test(text) && !out.outfit) out.outfit = 'pajamas';
+  if (/\bflu\b/i.test(text) && !out.mood) out.mood = 'sick';
+  /* a cold at home means bed; a cold somewhere else only shows on the face */
+  if (out.mood === 'sick' && !out.action && (!out.location || out.location === 'studio' || out.location === 'bedroom')) out.action = 'lying';
+  if (out.action === 'lying' && (!out.location || out.location === 'studio')) out.location = 'bedroom';
   if (out.food) out.action = 'eating';
   if (out.location === 'forest' && (out.action === 'traveling' || !out.action) && out.fantasy !== 'mermaid' && out.fantasy !== 'fairy') out.action = 'hiking';
   if (!out.location) {
-    const imp = { studying:'library', singing:'karaoke', coffee:'cafe', coding:'startup', dancing:'party', hiking:'forest', presenting:'office', selfie:'creator' };
+    const imp = { studying:'library', singing:'karaoke', coffee:'cafe', coding:'startup', dancing:'party', hiking:'forest', presenting:'office', selfie:'creator', climbing:'studio', celebrating:'graduation', daydreaming:'studio' };
     if (out.action && imp[out.action]) out.location = imp[out.action];
     else if (out.fantasy === 'mermaid') out.location = 'beach';
     else if (out.fantasy === 'fairy') out.location = 'forest';
@@ -553,13 +572,15 @@ function parseLocal(text) {
   if (out.location === 'festival' && !out.action) out.action = 'dancing';
   if (out.location === 'library' && !out.action) out.action = 'studying';
   if (out.location === 'beach' && !out.action) out.action = 'waving';
-  const dflt = { office:'presenting', startup:'coding', kidsparty:'presenting', creator:'selfie', bus:'waving', boardwalk:'waving' };
+  const dflt = { office:'presenting', startup:'coding', kidsparty:'presenting', creator:'selfie', bus:'waving', boardwalk:'waving', bedroom:'lying', graduation:'celebrating' };
   if (out.location && !out.action && dflt[out.location]) out.action = dflt[out.location];
   if (out.location === 'forest' && !out.action) out.action = out.fantasy === 'fairy' ? 'waving' : 'hiking';
   if (out.location === 'karaoke' && !out.action) out.action = 'singing';
   if (out.location === 'cafe' && !out.action) out.action = 'coffee';
   if (out.location === 'party' && !out.action) out.action = 'dancing';
   if (out.location === 'japan' && !out.action) out.action = 'traveling';
+  const moodFor = { climbing:'bored', lying:'sick', celebrating:'happy', daydreaming:'chill' };
+  if (!out.mood && moodFor[out.action]) out.mood = moodFor[out.action];
   out.found = { mood: !!out.mood, doing: !!(out.action || out.food), location: !!out.location };
   out.reshape = !!(out.look || out.fantasy);
   return out;
@@ -569,7 +590,8 @@ function autoCaption(st) {
   const doing = st.action === 'eating' ? 'Eating ' + FOODS[st.food === 'none' ? 'ramen' : st.food][0].toLowerCase() : ACTIONS[st.action][0];
   const w = st.with && st.with.length ? ' with ' + st.with.map(x => '@' + x).join(' & ') : '';
   const pre = FX_CAP[st.fantasy] || '';
-  return pre + (pre ? doing.toLowerCase() : doing) + ' at ' + LOCS[st.location][1] + w;
+  const at = (st.action === 'lying' && st.location === 'bedroom') || (st.action === 'daydreaming' && st.location === 'studio') ? '' : ' at ' + LOCS[st.location][1];
+  return pre + (pre ? doing.toLowerCase() : doing) + at + w;
 }
 function applyStatus(p, captionFromClaude) {
   const me = S.me;
@@ -788,6 +810,17 @@ function tex(name) {
       x.fillStyle = g; x.beginPath(); x.arc(cx, cy, 17, 0, Math.PI); x.fill();
     }
   });
+  else if (name === 'wallpaper') t = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#F6E7D8'; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#F2DCC8' : '#F9EEE3'; x.fillRect(i * 32, 0, 16, h); }
+    x.fillStyle = '#E9A9B8'; for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) { x.beginPath(); x.arc(i * 32 + 24, j * 64 + (i % 2) * 32 + 16, 4, 0, 7); x.fill(); } });
+  else if (name === 'quilt') t = canvasTex(256, 256, (x, w, h) => { const c = ['#8EC5E8', '#F7B6C8', '#FFE29A', '#B5E3C8'];
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = c[(i + j * 3) % 4]; x.fillRect(i * 64, j * 64, 64, 64); }
+    x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 3; x.setLineDash([7, 6]); for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * 64, 0); x.lineTo(i * 64, h); x.stroke(); x.beginPath(); x.moveTo(0, i * 64); x.lineTo(w, i * 64); x.stroke(); } });
+  else if (name === 'pajama') t = canvasTex(128, 128, (x, w, h) => { x.fillStyle = '#C9B8F2'; x.fillRect(0, 0, w, h); x.fillStyle = '#FFFFFF';
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const cx = i * 32 + (j % 2) * 16 + 8, cy = j * 32 + 10; x.beginPath(); for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2 - Math.PI / 2, r = k % 2 ? 2.5 : 6; x.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } x.fill(); } });
+  else if (name === 'campus') t = canvasTex(512, 256, (x, w, h) => { x.fillStyle = '#C8664A'; x.fillRect(0, 0, w, h);
+    x.strokeStyle = 'rgba(120,50,35,.5)'; x.lineWidth = 2; for (let y = 0; y < h; y += 16) { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); for (let xx = (y / 16) % 2 * 16; xx < w; xx += 32) { x.beginPath(); x.moveTo(xx, y); x.lineTo(xx, y + 16); x.stroke(); } }
+    x.fillStyle = '#F4EFE6'; x.fillRect(0, 40, w, 56); x.fillStyle = '#2A2F55'; x.font = 'bold 32px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('CLASS OF 2026', w / 2, 70); });
   TC.set(name, t);
   return t;
 }
@@ -889,6 +922,8 @@ function outfitHD(name, who, sex) {
     case 'hoodie': return { top: { m: mat('#B9A6E0', { r: .9 }), y0: .86, y1: 1.65, neck: 'crew' }, sleeve: { m: mat('#B9A6E0', { r: .9 }), len: 1 }, hood: mat('#B9A6E0', { r: .9 }), legs: denim, pelvis: denim, arms: skin, shoe: sneaker('#F4F2EE') };
     case 'summer': return { top: { m: texMat('summer', 1, { r: .8 }), y0: 1.1, y1: 1.52, neck: 'scoop' }, skirt: { m: texMat('summer', 1.6, { r: .8, ds: true }), y0: .56, y1: 1.14, r0: .36 }, legs: skin, arms: skin, shoe: { c: mat('#E8C98E', { r: .7 }), sole: mat('#B98A55'), kind: 'flat' } };
     case 'festival': return { top: { m: texMat('tiedye', 1, { r: .8 }), y0: 1.3, y1: 1.52, neck: 'scoop' }, shorts: denim, pelvis: denim, legs: skin, arms: skin, shoe: sneaker('#2A2226', '#EDE6DC'), shades: true };
+    case 'gown': return { top: { m: mat('#232A45', { r: .7 }), y0: .86, y1: 1.64, neck: 'v' }, skirt: { m: mat('#232A45', { r: .7, ds: true }), y0: .12, y1: 1.1, r0: .34 }, sleeve: { m: mat('#232A45', { r: .7 }), len: 1, wide: true }, stole: true, legs: mat('#232A45', { r: .7 }), arms: skin, shoe: { c: mat('#1A1A1E', { r: .5 }), sole: mat('#0E0E10'), kind: 'flat' } };
+    case 'pajamas': { const pj = texMat('pajama', 1, { r: .85 }); return { top: { m: pj, y0: .86, y1: 1.64, neck: 'crew' }, sleeve: { m: pj, len: 1 }, legs: pj, pelvis: pj, arms: skin, shoe: { c: mat('#F2D7E0', { r: .9 }), sole: mat('#E2C2CE'), kind: 'flat' } }; }
     case 'hero': return { top: { m: mat('#D93A7E', { r: .42 }), y0: .86, y1: 1.65, neck: 'crew' }, sleeve: { m: mat('#D93A7E', { r: .42 }), len: 1 }, legs: mat('#24306B', { r: .5 }), pelvis: mat('#24306B', { r: .5 }), arms: skin, shoe: { c: mat('#1FB5B0', { r: .4 }), sole: mat('#137F7B'), kind: 'boot' }, cape: true };
     case 'cyber': return { top: { m: texMat('circuit', 1, { r: .45, em: 1.4 }), y0: 1.24, y1: 1.56, neck: 'square' }, sleeve: { m: texMat('circuit', 1, { r: .45, em: 1.4 }), len: .2 }, legs: texMat('cargo', 1, { r: .7, em: 1.2 }), pelvis: texMat('cargo', 1, { r: .7, em: 1.2 }), arms: skin, shoe: { c: mat('#16161C', { r: .4 }), sole: mat('#2EF2FF', { e: '#2EF2FF', ei: 1.4 }), kind: 'boot' }, band: true };
   }
@@ -905,6 +940,7 @@ function buildHD(who, st, idx, fx, look) {
   const P = PEOPLE[who]; const sex = P.sex; const R = rng(who.length * 1009 + who.charCodeAt(0));
   let outfit = st.outfit || P.outfit;
   if (STY === 'cyber' && who === 'koralz' && fx === 'none') outfit = 'cyber';
+  if (st.action === 'celebrating' && fx === 'none') outfit = 'gown';
   if (fx === 'superhero') outfit = 'hero';
   const tail = fx === 'mermaid';
   const root = new THREE.Group(); const body = new THREE.Group(); root.add(body);
@@ -967,6 +1003,7 @@ function buildHD(who, st, idx, fx, look) {
     const sk = mesh(latheHD('sk' + sex + y0 + y1 + rh, pts, 48), O.skirt.m, 0, 0, 0, body); sk.scale.z = .86; sk.receiveShadow = false;
   }
   if (O.obi) { const ob = mesh(cyl(rAt(sex, 1.18) + .03, rAt(sex, 1.18) + .03, .14, 32), mat('#E7B04B', { r: .45 }), 0, 1.18, 0, body); ob.scale.z = tz + .04; }
+  if (O.stole) { const gold = mat('#E2B24A', { r: .45 }); for (const sd of [-1, 1]) { const so = mesh(box(.075, .6, .022), gold, sd * .095, 1.25, rAt(sex, 1.3) * tz + .045, body); so.rotation.set(-.1, 0, sd * .07); } }
   if (O.hood) { const h = mesh(G('hoodHD', () => new THREE.TorusGeometry(.15, .06, 12, 28)), O.hood, 0, 1.62, -.1, body); h.rotation.x = Math.PI / 2.3; }
   if (O.band) { const b = mesh(cyl(rAt(sex, 1.0) + .02, rAt(sex, 1.0) + .02, .05, 28), mat('#2EF2FF', { e: '#2EF2FF', ei: 1.6 }), 0, 1.0, 0, body); b.scale.z = tz + .03; }
   mesh(cyl(sex === 'f' ? .052 : .07, sex === 'f' ? .058 : .078, .26, 16), skin, 0, 1.7, -.005, body);
@@ -997,6 +1034,11 @@ function buildHD(who, st, idx, fx, look) {
   mesh(sph(nr, 18, 12), skin, 0, -.07, HR * 1.0, head).scale.set(1, .82, .82);
   mesh(sph(nr * .62, 14, 10), skin, 0, -.0, HR * .97, head).scale.set(.9, 2.0, .8);
   for (const sd of [-1, 1]) mesh(sph(nr * .5, 10, 8), skin, sd * nr * .78, -.082, HR * .975, head).scale.set(1, .8, .8);
+  if (st.mood === 'sick') {
+    mesh(sph(nr * 1.1, 18, 12), mat('#E8505C', { r: .4, e: '#B8202E', ei: .3 }), 0, -.07, HR * 1.0 + .004, head).scale.set(1, .84, .84);
+    for (const sd of [-1, 1]) mesh(sph(.05, 12, 8), mat('#F08A92', { r: .8, op: .45 }), sd * .17, -.07, HR * .86, head).scale.set(1, .6, .3);
+    rig.drip = mesh(sph(.015, 10, 8), mat('#BFE6FF', { r: .1, op: .85, e: '#9AD4FF', ei: .3 }), nr * .55, -.115, HR * .98, head); rig.drip.userData.noOutline = true;
+  }
   // eyes
   rig.lids = [];
   for (const sd of [-1, 1]) {
@@ -1014,7 +1056,7 @@ function buildHD(who, st, idx, fx, look) {
     rig.lids.push(lid);
   }
   // brows
-  const bv = { happy: [.06, .004], laughing: [.1, .01], chill: [0, 0], tired: [-.08, -.012], surprised: [0, .03], inlove: [.14, .008], sad: [.32, -.004] }[st.mood] || [0, 0];
+  const bv = { happy: [.06, .004], laughing: [.1, .01], chill: [0, 0], tired: [-.08, -.012], surprised: [0, .03], inlove: [.14, .008], sad: [.32, -.004], sick: [.24, -.004], bored: [-.06, -.014] }[st.mood] || [0, 0];
   for (const sd of [-1, 1]) {
     const g = new THREE.Group(); g.position.set(0, bv[1], 0); head.add(g); g.rotation.z = -sd * bv[0] * .5;
     const by = hd2 ? .02 : 0;
@@ -1023,6 +1065,7 @@ function buildHD(who, st, idx, fx, look) {
   }
   // mouth
   buildMouth(head, st, P, hd2);
+  if (st.action === 'climbing') { rig.tongue = mesh(sph(.032, 12, 8), mat('#E86A7E', { r: .5 }), .015, -.2, HR * .9, head); rig.tongue.scale.set(1, 1.25, .5); rig.tongue.visible = false; }
   if (P.piercing) mesh(sph(.008, 8, 6), mat('#E6E6EA', { r: .2, m: .9 }), .02, -.192, HR * .93, head);
   // hair
   buildHairHD(head, P, R, look, who, hd2);
@@ -1042,6 +1085,7 @@ function buildHD(who, st, idx, fx, look) {
 
   // ---- props (selfie phone sits in the right hand)
   rig.props = buildProps(body, st, who);
+  if (st.action === 'lying') { const tis = mesh(G('tissueC', () => new THREE.IcosahedronGeometry(.055, 1)), mat('#FFFFFF', { r: .95 }), 0, -.31, .04, arms[1].el); tis.scale.set(1, 1.3, .8); rig.props.tissue = tis; }
   if (st.action === 'selfie') { const ph = mesh(box(.075, .14, .012), mat('#1D1B22', { r: .3, m: .4 }), 0, -.33, .02, arms[1].el); ph.rotation.x = .2; rig.props.phone = ph; }
   rig.hearts = [];
   if (st.mood === 'inlove') {
@@ -1192,6 +1236,8 @@ function buildMouth(head, st, P, hd2) {
     return;
   }
   if (mood === 'sad') { curve([[-w * .4, -.02], [0, .004], [w * .4, -.02]], .006, lip); return; }
+  if (mood === 'bored') { curve([[-w * .36, -.01], [0, -.012], [w * .36, .006]], .006, lip); return; }
+  if (mood === 'sick') { const o = mesh(sph(.022, 12, 8), dark, 0, -.012, -.004, g); o.scale.set(1.2, .55, .4); curve([[-w * .32, -.018], [0, -.004], [w * .32, -.018]], .005, lip); return; }
   if (mood === 'chill') { curve([[-w * .45, .01], [-w * .2, -.012], [0, -.016], [w * .2, -.012], [w * .45, .01]], .006, lip); return; }
   const d = (mood === 'laughing' ? .085 : .062) * (hd2 ? 1.12 : 1);
   const sh = G('mouthO' + w + d, () => { const s = new THREE.Shape(); s.moveTo(-w / 2, .012); s.quadraticCurveTo(0, -.006, w / 2, .012); s.quadraticCurveTo(w * .3, -d * 1.05, 0, -d); s.quadraticCurveTo(-w * .3, -d * 1.05, -w / 2, .012); return new THREE.ExtrudeGeometry(s, { depth: .012, bevelEnabled: false, curveSegments: 16 }); });
@@ -1379,15 +1425,96 @@ function buildProps(body, st, who) {
       body.add(food); pr.food = food;
     }
   }
+  /* scenery props for the moments sit on the character root, so they stay still while the body moves */
+  const root = body.parent;
+  if (root && a === 'climbing') root.add(buildClimbWall());
+  if (root && a === 'lying') root.add(buildBed());
+  if (root && a === 'celebrating') {
+    const cap = new THREE.Group(); const blk = mat('#16161C', { r: .55 }), gold = mat('#E2B24A', { r: .45 });
+    mesh(cyl(.2, .22, .12, 24), blk, 0, -.04, 0, cap); mesh(box(.46, .025, .46), blk, 0, .03, 0, cap); mesh(sph(.02, 8, 6), gold, 0, .05, 0, cap);
+    const cord = mesh(cyl(.006, .006, .2, 5), gold, .11, .045, .11, cap); cord.rotation.set(Math.PI / 2, 0, -Math.PI / 4); cord.position.set(.08, .05, .08);
+    mesh(cyl(.007, .007, .14, 5), gold, .16, -.02, .16, cap); mesh(cyl(.024, .012, .07, 8), gold, .16, -.11, .16, cap);
+    root.add(cap); pr.cap = cap;
+    const cols = ['#FF5C7A', '#FFB23E', '#26B892', '#4FA3FF', '#7A5CFF', '#FFE45C'];
+    pr.confetti = Array.from({ length: 40 }, (_, i) => { const c = mesh(G('conf', () => new THREE.PlaneGeometry(.07, .04)), mat(cols[i % 6], { r: .6, ds: true }), 0, -5, 0, root); c.castShadow = false; c.userData.noOutline = true; return c; });
+  }
+  if (root && a === 'daydreaming') {
+    const bm = mat('#FFFFFF', { r: .35 });
+    pr.dots = [0, 1, 2].map(i => { const d = mesh(sph(.03 + i * .018, 14, 10), bm, 0, 0, 0, root); d.castShadow = false; return d; });
+    pr.dreams = ['beach', 'temple', 'palms'].map(n => { const b = new THREE.Group();
+      const disc = new THREE.Mesh(G('dreamDisc', () => new THREE.CircleGeometry(.34, 40)), dreamMat(n)); disc.userData.noOutline = true; b.add(disc);
+      const rim = mesh(G('dreamRim', () => new THREE.TorusGeometry(.34, .03, 8, 40)), bm, 0, 0, 0, b); rim.castShadow = false;
+      root.add(b); return b; });
+  }
   return pr;
+}
+/* ---- "climbing the walls": a wall at home with frames and colourful holds */
+function buildClimbWall() {
+  const g = new THREE.Group();
+  const wall = mesh(box(3.4, 3.8, .12), texMat('wallpaper', 2, { r: .9 }), 0, 1.9, -.46, g); wall.receiveShadow = true;
+  mesh(box(3.4, .14, .06), mat('#FFFFFF', { r: .6 }), 0, .07, -.38, g);
+  const fr = (x, y, w, h, c) => { mesh(box(w, h, .04), mat('#5A3A26', { r: .6 }), x, y, -.38, g); mesh(box(w - .07, h - .07, .046), mat(c, { r: .8 }), x, y, -.375, g); };
+  fr(-1.1, 2.4, .5, .4, '#8FCBEF'); fr(1.1, 2.2, .42, .56, '#F7B6C8'); fr(1.05, 1.45, .34, .28, '#FFE45C'); fr(-1.05, 1.5, .3, .36, '#B5E3C8');
+  const hc = ['#FF5C7A', '#FFB23E', '#26B892', '#4FA3FF', '#7A5CFF'];
+  [[-.55, 1.9], [.55, 2.0], [-.5, 2.5], [.5, 2.6], [-.62, 3.05], [.64, 3.1], [0, 3.3], [-.3, 1.2], [.34, 1.0], [-.25, .55], [.22, .4]].forEach(([x, y], i) => { const h = mesh(sph(.065, 10, 8), mat(hc[i % 5], { r: .6 }), x, y, -.4, g); h.scale.set(1.3, .9, .6); });
+  return g;
+}
+/* ---- "got a cold": bed, quilt, nightstand, tissue box and crumpled tissues */
+function buildBed() {
+  const g = new THREE.Group(); const wood = mat('#B98A5E', { r: .7 });
+  mesh(box(1.6, 1.3, .1), wood, 0, .65, -.8, g);
+  mesh(box(1.6, .3, 2.3), wood, 0, .15, .35, g);
+  mesh(box(1.5, .22, 2.2), mat('#F6F2EC', { r: .9 }), 0, .41, .35, g);
+  const pil = mesh(sph(.4, 20, 12), mat('#FFFFFF', { r: .9 }), 0, .7, -.56, g); pil.scale.set(1.45, .42, .5);
+  const q = texMat('quilt', 1, { r: .9 });
+  mesh(box(1.56, .2, 1.45), q, 0, .62, .6, g); mesh(box(1.56, .46, .06), q, 0, .42, 1.32, g);
+  for (const sd of [-1, 1]) mesh(box(.06, .42, 1.45), q, sd * .8, .44, .6, g);
+  mesh(box(.5, .6, .45), mat('#E8D6C2', { r: .7 }), 1.15, .3, -.45, g);
+  const tb = new THREE.Group(); tb.position.set(.5, .79, .95); tb.rotation.y = -.4; g.add(tb);
+  mesh(box(.3, .15, .17), mat('#7EC8E3', { r: .6 }), 0, 0, 0, tb); mesh(box(.12, .01, .05), mat('#3C8FB0'), 0, .076, 0, tb);
+  const pop = mesh(G('tisPop', () => new THREE.ConeGeometry(.06, .13, 5)), mat('#FFFFFF', { r: .95 }), 0, .13, 0, tb); pop.rotation.z = .2;
+  mesh(cyl(.06, .055, .13, 16), mat('#FF8FA6', { r: .5 }), 1.3, .665, -.52, g);
+  const tg = G('crumple', () => new THREE.IcosahedronGeometry(.065, 0)); const wm = mat('#FFFFFF', { r: .95 });
+  [[.2, .76, .45], [-.5, .75, .75], [-.25, .75, 1.05], [1.0, .05, .3], [.85, .05, .75], [-1.0, .05, .5], [-.95, .05, 1.0], [1.3, .67, -.3]].forEach(([x, y, z], i) => { const c = mesh(tg, wm, x, y, z, g); c.rotation.set(i, i * 2, i * .5); c.scale.setScalar(.8 + (i % 3) * .2); });
+  return g;
+}
+/* ---- "dreaming of Thailand": round thought-bubble pictures */
+function dreamMat(n) {
+  const k = 'dream|' + n; let m = MC.get(k); if (m) return m;
+  const t = canvasTex(256, 256, (x, w, h) => {
+    const sky = (a, b) => { const gr = x.createLinearGradient(0, 0, 0, h * .6); gr.addColorStop(0, a); gr.addColorStop(1, b); x.fillStyle = gr; x.fillRect(0, 0, w, h); };
+    if (n === 'beach') {
+      sky('#5EC4F0', '#CFF1FF');
+      x.fillStyle = '#3E7A52'; [[40, 150, 46, 80], [92, 150, 30, 60], [210, 150, 40, 92]].forEach(([cx, by, rw, rh]) => { x.beginPath(); x.moveTo(cx - rw, by); x.quadraticCurveTo(cx - rw, by - rh * 1.2, cx, by - rh); x.quadraticCurveTo(cx + rw, by - rh * 1.2, cx + rw, by); x.fill(); });
+      x.fillStyle = '#19B5C2'; x.fillRect(0, 148, w, 52); x.fillStyle = '#7FE0E0'; x.fillRect(0, 148, w, 6);
+      x.fillStyle = '#F3DDA6'; x.beginPath(); x.moveTo(0, 196); x.quadraticCurveTo(w / 2, 182, w, 198); x.lineTo(w, h); x.lineTo(0, h); x.fill();
+      x.fillStyle = '#8A5A34'; x.beginPath(); x.moveTo(70, 168); x.quadraticCurveTo(128, 186, 196, 170); x.lineTo(214, 146); x.quadraticCurveTo(200, 168, 186, 168); x.lineTo(80, 168); x.fill();
+      x.fillStyle = '#E2445C'; x.fillRect(204, 140, 6, 12); x.fillStyle = '#FFB23E'; x.fillRect(208, 138, 6, 12); x.fillStyle = '#26B892'; x.fillRect(212, 136, 5, 12);
+      x.fillStyle = '#C9A06A'; x.fillRect(110, 150, 52, 6); x.fillStyle = '#6B4A30'; x.fillRect(112, 156, 3, 10); x.fillRect(157, 156, 3, 10);
+    } else if (n === 'temple') {
+      sky('#FFB27A', '#FFE7C2');
+      x.fillStyle = '#E9C14A'; x.beginPath(); x.moveTo(128, 30); x.lineTo(150, 120); x.lineTo(106, 120); x.fill();
+      for (const [y, rw, c] of [[150, 96, '#C2362F'], [122, 72, '#1F6E5A'], [98, 50, '#C2362F']]) { x.fillStyle = c; x.beginPath(); x.moveTo(128 - rw, y); x.lineTo(128, y - 34); x.lineTo(128 + rw, y); x.fill(); x.fillStyle = '#E9C14A'; x.fillRect(128 - rw, y - 3, rw * 2, 4); }
+      x.fillStyle = '#F6EBD8'; x.fillRect(60, 150, 136, 56); x.fillStyle = '#C9A06A'; for (let i = 0; i < 5; i++) x.fillRect(70 + i * 26, 160, 10, 46);
+      x.fillStyle = '#7A5A3A'; x.fillRect(0, 206, w, 50);
+    } else {
+      sky('#FF8A6B', '#FFD08A');
+      x.fillStyle = '#FFE36E'; x.beginPath(); x.arc(170, 140, 34, 0, 7); x.fill();
+      x.fillStyle = '#F08A5A'; x.fillRect(0, 160, w, 40); x.fillStyle = '#E8C48A'; x.fillRect(0, 196, w, 60);
+      const palm = (bx, lean, hgt) => { x.strokeStyle = '#5A3A24'; x.lineWidth = 9; x.beginPath(); x.moveTo(bx, 215); x.quadraticCurveTo(bx + lean * .3, 215 - hgt * .6, bx + lean, 215 - hgt); x.stroke();
+        x.fillStyle = '#1E6B3C'; const tx = bx + lean, ty = 215 - hgt; for (let k = 0; k < 6; k++) { const a = -Math.PI + k / 5 * Math.PI; x.beginPath(); x.ellipse(tx + Math.cos(a) * 26, ty + Math.sin(a) * 12 + 8, 30, 8, a, 0, 7); x.fill(); } };
+      palm(60, -18, 150); palm(100, 14, 120); palm(220, -10, 135);
+    }
+  });
+  m = new THREE.MeshBasicMaterial({ map: t }); MC.set(k, m); return m;
 }
 
 /* ---- per-frame pose */
-const PERIOD = { waving: Math.PI * 2 / 7 * 2, studying: Math.PI * 2 / 1.3, singing: Math.PI * 2 / 2.5, dancing: Math.PI * 2 / 2, traveling: 4, coffee: Math.PI * 2 / 1.4, eating: Math.PI * 2 / 2.2, hiking: Math.PI * 2 / 3.5, coding: Math.PI * 2 / 1.2, presenting: Math.PI * 2 / 1.6, selfie: Math.PI * 2 / 2 };
+const PERIOD = { climbing: 5, lying: Math.PI * 2 / 1.1, celebrating: 3, daydreaming: 9, waving: Math.PI * 2 / 7 * 2, studying: Math.PI * 2 / 1.3, singing: Math.PI * 2 / 2.5, dancing: Math.PI * 2 / 2, traveling: 4, coffee: Math.PI * 2 / 1.4, eating: Math.PI * 2 / 2.2, hiking: Math.PI * 2 / 3.5, coding: Math.PI * 2 / 1.2, presenting: Math.PI * 2 / 1.6, selfie: Math.PI * 2 / 2 };
 function setArm(a, sx, sz, ex, ez) { a.sh.rotation.set(sx, 0, sz); a.el.rotation.set(ex, 0, ez || 0); }
 function animate(ch, t) {
   const { rig, st } = ch; const s = Math.sin;
-  const sp = st.mood === 'tired' ? .65 : 1; const tt = t * sp + ch.phase;
+  const sp = st.mood === 'tired' ? .65 : st.mood === 'sick' ? .8 : 1; const tt = t * sp + ch.phase;
   const { body, head, torso, aL, aR, lL, lR, props } = rig;
   body.position.set(0, 0, 0); body.rotation.set(0, 0, 0); head.rotation.set(0, 0, 0);
   torso.scale.set(1, 1 + s(tt * 2) * .012, 1);
@@ -1414,6 +1541,41 @@ function animate(ch, t) {
     case 'coding': setArm(aL, -.95, .35, -.75 + s(tt * 12) * .06); setArm(aR, -.95, -.35, -.75 + s(tt * 12 + 1.5) * .06); head.rotation.x = .22; break;
     case 'presenting': setArm(aR, -.45, 1.2 + s(tt * 1.6) * .14, -.3); setArm(aL, -.3, -.5, -.95); body.rotation.y = -.1; head.rotation.y = .2 + s(tt * 1.6) * .06; break;
     case 'selfie': setArm(aR, -2.2, -.2, -.5); setArm(aL, 0, -.32 - s(tt * 2) * .05, -.2); head.rotation.z = .12; head.rotation.x = -.05; head.rotation.y = s(tt * 2) * .06; break;
+    case 'climbing': { // up the wall hand over hand, a silly face near the top, then slide back down
+      const cyc = (tt / 5) % 1; const rise = cyc < .8 ? cyc / .8 : 1 - smooth((cyc - .8) / .2); const w = s(tt * 3.2), k = (w + 1) / 2;
+      body.position.set(0, rise * .5 + Math.abs(w) * .03, -.06);
+      setArm(aL, -.15, lerp(-2.45, -3.05, k), -.3); setArm(aR, -.15, lerp(3.05, 2.45, k), -.3);
+      lL.hip.rotation.set(-.35 - Math.max(0, w) * .7, 0, -.15); lL.knee.rotation.x = .3 + Math.max(0, w) * 1.1;
+      lR.hip.rotation.set(-.35 - Math.max(0, -w) * .7, 0, .15); lR.knee.rotation.x = .3 + Math.max(0, -w) * 1.1;
+      head.rotation.z = s(tt * .8) * .1;
+      const silly = cyc > .6 && cyc < .82; if (rig.tongue) rig.tongue.visible = silly;
+      if (silly) { head.rotation.z += s(tt * 14) * .12; head.rotation.x = -.08; }
+      break; }
+    case 'lying': { // sitting up in bed, a tissue to the nose every few seconds
+      body.position.set(0, -.33, -.05); body.rotation.x = -.2;
+      for (const l of [lL, lR]) l.hip.rotation.x = -Math.PI / 2 + .2;
+      const k = smooth(Math.max(0, (s(tt * 1.1) - .35) / .65));
+      setArm(aL, -.55, .2, -.5); setArm(aR, lerp(-.5, -.42, k), lerp(-.25, -.42, k), lerp(-.6, -2.25, k));
+      head.rotation.x = .06 - k * .1 + (k > .9 ? s(tt * 22) * .03 : 0); head.rotation.z = -.08;
+      break; }
+    case 'celebrating': { // crouch, jump, throw the cap, confetti
+      const p = (tt / 3) % 1; const crouch = p < .2 ? s(p / .2 * Math.PI) : 0; const air = p >= .2 && p < .5 ? s((p - .2) / .3 * Math.PI) : 0;
+      body.position.y = air * .32 - crouch * .07;
+      for (const l of [lL, lR]) { l.hip.rotation.x = -crouch * .25 - air * .12; l.knee.rotation.x = crouch * .45 + air * .3; }
+      const ua = smooth(Math.min(1, Math.max(0, (p - .15) / .1))) * (1 - smooth(Math.min(1, Math.max(0, (p - .82) / .15))));
+      setArm(aL, 0, lerp(-.2, -2.7, ua), -.3); setArm(aR, 0, lerp(.2, 2.7, ua), -.3); head.rotation.x = -.15 * ua;
+      if (props.cap) { const q = (p - .25) / .6, hy = 2.43 + body.position.y;
+        if (q > 0 && q < 1) { props.cap.position.set(.12 * s(q * Math.PI), hy + s(q * Math.PI) * 1.0, .05 * s(q * Math.PI)); props.cap.rotation.set(-.12 + q * Math.PI * 2, q * Math.PI * 2, .06); }
+        else { props.cap.position.set(0, hy, -.02); props.cap.rotation.set(-.12, 0, .06); } }
+      if (props.confetti) props.confetti.forEach((c, i) => { const q = (tt * .22 + (i * .618) % 1) % 1, r = Math.sin(i * 12.9898) * 43758.5453; c.position.set((r - Math.floor(r) - .5) * 2.6 + s(tt * 2 + i) * .12, 3.6 - q * 3.6, ((i * .37) % 1 - .5) * 1.2 + .25); c.rotation.set(tt * 3 + i, tt * 2 + i * .5, i); });
+      break; }
+    case 'daydreaming': { // chin on hands, eyes up, Thailand floating by in thought bubbles
+      setArm(aL, -.55, .5, -2.1); setArm(aR, -.55, -.5, -2.1);
+      head.rotation.set(-.22, -.12, .14 + s(tt * .9) * .05); body.rotation.z = s(tt * .9) * .025;
+      if (props.dots) props.dots.forEach((d, i) => d.position.set(.24 + i * .09, 2.4 + i * .11 + s(tt * 2 + i) * .015, .2));
+      if (props.dreams) props.dreams.forEach((b, i) => { const p = (tt / 9 + i / 3) % 1, k = Math.min(1, p / .12, (1 - p) / .12);
+        b.position.set([.6, -.5, .08][i] + s(tt * .7 + i) * .06, 2.78 + p * .6, .1 - i * .04); b.scale.setScalar(Math.max(.001, k)); b.rotation.z = s(tt + i) * .08; });
+      break; }
   }
   switch (st.mood) {
     case 'happy': if (st.action !== 'dancing') body.position.y += Math.abs(s(tt * 2.4)) * .025; break;
@@ -1422,9 +1584,12 @@ function animate(ch, t) {
     case 'sad': head.rotation.x += .2; break;
     case 'surprised': head.rotation.x -= .05; break;
     case 'inlove': head.rotation.z += s(tt * 1.5) * .08; break;
+    case 'sick': head.rotation.z += s(tt * .6) * .04; break;
+    case 'bored': head.rotation.x += .06; break;
   }
+  if (rig.drip) { const q = (tt * .5) % 1; rig.drip.scale.set(.6 + q * .5, .8 + q * 1.5, .6 + q * .5); rig.drip.position.y = -.115 - q * q * .05; }
   rig.hearts.forEach((h, i) => { const p = (tt * .35 + i / 3) % 1; h.position.set(s(tt + i * 2) * .3 + (i - 1) * .25, rig.heartY + p * .75, .1); h.scale.setScalar(1.3 * (1 - p * .6)); h.rotation.y = s(tt * 2 + i) * .5; });
-  const base = { happy: -.35, laughing: .55, chill: .15, tired: .78, surprised: -.85, inlove: .05, sad: .25 }[st.mood] ?? -.3;
+  const base = { happy: -.35, laughing: .55, chill: .15, tired: .78, surprised: -.85, inlove: .05, sad: .25, sick: .45, bored: .62 }[st.mood] ?? -.3;
   const bp = (tt + ch.phase * 3) % 3.7; const lid = bp < .13 ? 1.45 : base + (rig.lidOff || 0);
   rig.lids.forEach(l => { l.rotation.x = lid; });
   for (const f of rig.fx) f(tt);
@@ -1450,6 +1615,8 @@ const PLACE = {
   creator:  { sky: ['#F6D9B2', '#E8B887'], ground: '#9B7350', hemi: .75, key: ['#FFD9A0', 1.1] },
   bus:      { sky: ['#DCE6EC', '#EEF2F2'], ground: '#5E6470', hemi: .8, key: ['#FFFFFF', .95] },
   boardwalk:{ sky: ['#8DB4DE', '#FFB27A'], ground: '#B98E62', hemi: .75, key: ['#FFC88A', 1.15] },
+  bedroom:  { sky: ['#DCD3F2', '#F6E2E8'], ground: '#C9A27E', hemi: .75, key: ['#FFF1E0', .95] },
+  graduation:{ sky: ['#8FCBEF', '#EAF5EE'], ground: '#86BE63', hemiG: '#C9B9A0', hemi: .9, key: ['#FFF0D8', 1.15] },
 };
 function buildPlace(loc, small) {
   const P = PLACE[loc]; const g = new THREE.Group(); const R = rng(loc.length * 31 + 7);
@@ -1585,6 +1752,22 @@ function buildPlace(loc, small) {
       for (const z of [-1.4, 1.4]) for (const sx of [-1, 1]) { const wh = mesh(cyl(.3, .3, .2, 16), M('#222222'), sx * .8, .3, z, bus); wh.rotation.z = Math.PI / 2; }
       const bal = mesh(sph(.24, 16, 12), M('#5B3BE0', { r: .25 }), -2.4, 2.4, -1.2, g); bal.scale.y = 1.15; mesh(cyl(.005, .005, 2.1, 4), M('#FFFFFF'), -2.4, 1.15, -1.2, g).castShadow = false;
       break; }
+    case 'bedroom': {
+      mesh(box(14, 6, .2), M('#E6DDF4', { r: .95 }), 0, 3, -2.2, g).receiveShadow = true;
+      mesh(box(1.5, 1.3, .05), M('#BFE3F2', { e: '#DFF3FF', ei: .55 }), -1.9, 2.3, -2.08, g); mesh(box(1.6, .08, .1), M('#FFFFFF'), -1.9, 1.62, -2.05, g);
+      for (const sx of [-1, 1]) mesh(box(.5, 1.6, .04), M('#F7B6C8', { r: .9 }), -1.9 + sx * .95, 2.3, -2.02, g);
+      mesh(box(2.4, .02, 1.6), M('#B5E3C8', { r: .95 }), -1.4, .011, .9, g).receiveShadow = true;
+      mesh(cyl(.03, .03, .5, 8), M('#2A2A2A'), 1.75, .85, -1.9, g); mesh(G('shadeL', () => new THREE.ConeGeometry(.17, .18, 18, 1, true)), M('#FFE29A', { e: '#FFD38A', ei: .4, ds: true }), 1.75, 1.15, -1.9, g);
+      break; }
+    case 'graduation': {
+      mesh(box(10, 4.2, .6), texMat('campus', 1, { r: .85 }), 0, 2.1, -6, g).castShadow = false;
+      for (let i = -3; i <= 3; i++) mesh(cyl(.16, .18, 2.2, 14), M('#F4EFE6', { r: .6 }), i * 1.2, 1.1, -5.5, g).castShadow = false;
+      mesh(box(9.6, .28, 1), M('#F4EFE6', { r: .6 }), 0, 2.32, -5.5, g).castShadow = false;
+      tree(-4.2, -3.2, 1.2, false); tree(4.4, -3.6, 1.3, false);
+      const bc = ['#2A2F55', '#E2B24A']; for (let i = 0; i <= 16; i++) { const fl = mesh(G('flag', () => new THREE.ConeGeometry(.14, .3, 3)), M(bc[i % 2]), -4.5 + i * .56, 3.3 - Math.sin(i / 16 * Math.PI) * .6, -2.8, g); fl.rotation.x = Math.PI; }
+      for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) { const ch = new THREE.Group(); ch.position.set(-3 + i * 1.2, 0, -3.6 - r * .8); g.add(ch); mesh(box(.42, .05, .4), M('#FFFFFF', { r: .5 }), 0, .45, 0, ch); mesh(box(.42, .45, .05), M('#FFFFFF', { r: .5 }), 0, .7, -.18, ch); }
+      g.children.forEach(o => { if (o.position.z < -2.5) o.traverse(m => { if (m.isMesh) m.castShadow = false; }); });
+      break; }
     case 'party': {
       const cs = ['#FF3FD0', '#38E8FF', '#FFE45C', '#7A5CFF'];
       for (let x = -3; x <= 3; x++) for (let z = -3; z <= 1; z++) { const c = cs[(x + z + 8) % 4]; const tl = mesh(box(.9, .02, .9), M(c, { e: c, ei: .35, r: .3 }), x * .95, .01, z * .95, g); tl.receiveShadow = true; tl.castShadow = false; }
@@ -1635,15 +1818,16 @@ function buildWorld(ctx, spec, w, h) {
   const vv = VIEWS[(spec.v || 0) % VIEWS.length];
   let look, dist, hgt;
   const tall = spec.c.some(c => c.who === 'koralz' && (c.st.look === 'bun' || c.st.fantasy === 'fairy'));
+  const lift = { celebrating: [3.6, 1.62, 2.0], daydreaming: [3.75, 1.72, 2.2], climbing: [3.3, 1.52, 1.8] }[spec.c[0].st.action];
   if (spec.f === 'head') { look = new THREE.Vector3(0, 2.07, 0); dist = 1.62; hgt = .04; }
   else {
-    const needW = n === 1 ? 1.8 : n === 2 ? 2.6 : n === 3 ? 3.4 : 4.1, needH = tall ? 3.1 : 2.8;
+    const needW = n === 1 ? (lift ? lift[2] : 1.8) : n === 2 ? 2.6 : n === 3 ? 3.4 : 4.1, needH = lift ? lift[0] : tall ? 3.1 : 2.8;
     dist = Math.max(needH, needW / asp) / (2 * Math.tan(THREE.MathUtils.degToRad(17)));
-    look = new THREE.Vector3(0, tall ? 1.38 : 1.28, 0); hgt = .3;
+    look = new THREE.Vector3(0, lift ? lift[1] + .04 : tall ? 1.38 : 1.28, 0); hgt = .3;
   }
   dist *= vv[2];
   cam.position.set(Math.sin(vv[0]) * dist, look.y + hgt + vv[1] * 1.4, Math.cos(vv[0]) * dist);
-  if (n === 1 && spec.f !== 'head') look.y = (tall ? 1.36 : 1.24) + (vv[2] < .9 ? .3 : 0);
+  if (n === 1 && spec.f !== 'head') look.y = (lift ? lift[1] : tall ? 1.36 : 1.24) + (vv[2] < .9 ? .3 : 0);
   cam.lookAt(look);
   return { sc, cam, chars, sty, post: spec.post, focus: cam.position.distanceTo(look) };
 }
@@ -1861,7 +2045,7 @@ function reg(spec) { spec = withMe(spec); const k = JSON.stringify(spec); SPECS.
 const meSt = (o) => Object.assign({ mood: S.me.mood, action: S.me.action, food: S.me.food, outfit: S.me.outfit, look: S.me.look, fantasy: S.me.fantasy }, o || {});
 const cast = (who, st) => ({ who, st: Object.assign({ mood: 'happy', action: 'waving', food: 'none' }, who === 'koralz' ? { outfit: 'butterfly' } : {}, st || {}) });
 function friendJoin(who, me) {
-  const a = ['hiking', 'coding', 'studying', 'selfie', 'presenting'].includes(me.action) ? 'waving' : me.action;
+  const a = ['hiking', 'coding', 'studying', 'selfie', 'presenting', 'climbing', 'lying', 'daydreaming'].includes(me.action) ? 'waving' : me.action;
   return cast(who, { mood: 'happy', action: a, food: a === 'eating' ? (me.food === 'none' ? 'ramen' : me.food) : 'none' });
 }
 function meSpec(f, extra) { return Object.assign({ c: [cast('koralz', meSt()), ...S.me.with.map(w => friendJoin(w, S.me))], loc: S.me.location, f }, extra || {}); }
@@ -1995,7 +2179,7 @@ function styleCards() {
   return `<div class="looks">${Object.keys(STYLES).map(k => `<button type="button" class="look" data-style="${k}" data-fk="style:${k}" aria-pressed="${S.me.style === k}"><span class="im">${shot(styleSpec(k), STYLES[k][0] + ' style')}</span><span>${STYLES[k][0]}</span></button>`).join('')}${photoCard('data-act="photoreal" data-fk="style:photo"')}</div>
   ${S.photoNote ? `<p class="sub" role="status">Photoreal pictures come from an AI image tool, made from your photo. Your live avatar stays 3D.</p>` : ''}`;
 }
-const tryChips = row => `<div class="chips${row ? ' row' : ''}">${TRY.map((t, i) => `<button type="button" class="chip" data-try="${i}" dir="rtl" lang="he">${t.icon} ${esc(t.he)}</button>`).join('')}</div>`;
+const tryChips = row => `<div class="chips${row ? ' row' : ''}">${TRY.map((t, i) => `<button type="button" class="chip" data-try="${i}">${t.icon} ${esc(t.en)}</button>`).join('')}</div>`;
 
 const SCREENS = [
   /* ---------------- onboarding ---------------- */
@@ -2206,20 +2390,20 @@ function renderBoard() {
   const b = $('#board');
   b.innerHTML = `<div class="intro"><div><h1>Your status, <em>animated</em>.<br>Your friends, as avatars.</h1>
     <div class="legend"><span>${SCREENS.length} screens</span><span>3D avatars in the browser</span><span>@koralz + nico, juno, zara</span><span>4 styles · 3 looks · 3 fantasies</span><span>Stories together and apart</span></div></div>
-    <p class="he" dir="rtl">${esc(heFix('ImaginePPL היא רשת חברתית בסגנון אינסטגרם שבה כל אחד הוא אווטר 3D. הסטטוס הוא אנימציה: מה אני מרגיש/ה, מה אני עושה, מה אני אוכל/ת ואיפה אני. לחיצה על מסך פותחת אותו בפרוטוטייפ.'))}</p></div>` +
+    <p class="en-intro">ImaginePPL is an Instagram-style social network where everyone is a 3D avatar and every status is an animation: how I feel, what I'm doing, what I'm eating and where I am. Tap a screen to open it in the prototype.</p><p class="he" dir="rtl">${esc(heFix('ImaginePPL היא רשת חברתית בסגנון אינסטגרם שבה כל אחד הוא אווטר 3D. הסטטוס הוא אנימציה: מה אני מרגיש/ה, מה אני עושה, מה אני אוכל/ת ואיפה אני. לחיצה על מסך פותחת אותו בפרוטוטייפ.'))}</p></div>` +
     galleryHTML() +
     LANES.map(L => { const items = SCREENS.filter(s => s.lane === L.id);
-      return `<section class="lane" aria-labelledby="lane-${L.id}"><div class="lane-h"><h2 class="he" dir="rtl" id="lane-${L.id}">${esc(L.he)}</h2><span class="en">${esc(L.en)}</span></div><div class="lane-row">` +
-        items.map((s, i) => `${i ? `<div class="arrow" aria-hidden="true">${ic('back', 22, 2).replace('<svg', '<svg style="transform:scaleX(-1)"')}</div>` : ''}<div class="cell"><div class="thumb" inert aria-hidden="true">${screenHTML(s.id, false)}</div><button type="button" class="open" data-open="${s.id}" aria-label="Open ${esc(s.title)} in the prototype"></button><div class="cap"><div class="cap-t">${esc(s.title)}</div><p class="he" dir="rtl">${esc(heFix(s.note))}</p></div></div>`).join('') + `</div></section>`; }).join('');
+      return `<section class="lane" aria-labelledby="lane-${L.id}"><div class="lane-h"><h2 id="lane-${L.id}" style="font-family:var(--f-display)">${esc(L.en)}</h2></div><div class="lane-row">` +
+        items.map((s, i) => `${i ? `<div class="arrow" aria-hidden="true">${ic('back', 22, 2).replace('<svg', '<svg style="transform:scaleX(-1)"')}</div>` : ''}<div class="cell"><div class="thumb" inert aria-hidden="true">${screenHTML(s.id, false)}</div><button type="button" class="open" data-open="${s.id}" aria-label="Open ${esc(s.title)} in the prototype"></button><div class="cap"><div class="cap-t">${esc(s.title)}</div><p>${esc(EN_NOTE[s.id] || '')}</p></div></div>`).join('') + `</div></section>`; }).join('');
   hydrate(b); S.boardDirty = false;
 }
 function galleryHTML() {
-  const card = (attrs, spec, title, sub, prompt) => `<button type="button" class="mcard" ${attrs}><span class="im">${shot(spec, title)}</span><span class="t">${esc(title)}</span>${prompt ? `<span class="p he" dir="rtl" lang="he">${esc(prompt)}</span>` : ''}<span class="s">${esc(sub)}</span></button>`;
+  const card = (attrs, spec, title, sub, prompt) => `<button type="button" class="mcard" ${attrs}><span class="im">${shot(spec, title)}</span><span class="t">${esc(title)}</span>${prompt ? `<span class="p">${esc(prompt)}</span>` : ''}<span class="s">${esc(sub)}</span></button>`;
   const row = (he, en, items) => `<div class="mrow-h"><h3 class="he" dir="rtl">${esc(he)}</h3><span class="en">${esc(en)}</span></div><div class="mrow">${items}</div>`;
   const pic = t => ({ c: [cast('koralz', Object.assign({}, t.st, t.look ? { look: t.look } : { fantasy: t.fantasy })), ...(t.with || []).map(w => friendJoin(w, Object.assign({ food: 'none' }, t.st)))], loc: t.loc, f: 'card' });
   const styles = Object.keys(STYLES).map(k => card(`data-pick-style="${k}"`, { c: [cast('koralz', { mood: 'happy', action: 'waving' })], loc: k === 'cyber' ? 'party' : 'studio', f: 'card', sty: k }, STYLES[k][0], STYLES[k][1])).join('') +
     `<div class="mcard photo"><span class="im"><span class="ph-in">${ic('camera', 30)}<b>Rendered by AI</b><small>Kept private, not in this page</small></span></span><span class="t">Photoreal</span><span class="s">From an AI image tool</span></div>`;
-  const tries = kind => TRY.map((t, i) => t[kind] ? card(`data-try-open="${i}"`, pic(t), kind === 'look' ? LOOKS[t.look][0] : FANTASY[t.fantasy][0], 'Prompt', t.he) : '').join('');
+  const tries = kind => TRY.map((t, i) => t[kind] ? card(`data-try-open="${i}"`, pic(t), kind === 'look' ? LOOKS[t.look][0] : FANTASY[t.fantasy][0], 'Prompt', t.en) : '').join('');
   const crew = CREW.map(w => card(`data-story-open="${w}"`, STORIES[w][0].spec.c.length ? Object.assign({}, STORIES[w][0].spec, { f: 'card', sty: 'pixar' }) : null, w === 'koralz' ? '@koralz' : '@' + w, PEOPLE[w].role)).join('') +
     card(`data-story-open="together"`, Object.assign({}, STORIES.together[0].spec, { f: 'card', sty: 'pixar' }), 'The crew', 'Shared story');
   const cmp = `<div class="cmp-wrap"><table class="cmp"><thead><tr><th></th><th>3D בקוד (כאן)</th><th>תמונות Gemini</th><th>מודל 3D מ-AI</th></tr></thead><tbody>
@@ -2254,9 +2438,9 @@ function refreshGuide() {
   const g = $('#guide'); if (!g || S.view !== 'proto') return;
   const s = byId[S.cur]; const L = LANES.find(l => l.id === s.lane);
   const eng = !claudeKnown ? 'Checking whether Claude can run here…' : sampleFn ? 'Claude can interpret prompts here (quick model, on your Claude account, after you allow it).' : 'Claude is not available in this view, so prompts are matched on the device only.';
-  g.innerHTML = `<div><div class="eyebrow he" dir="rtl">${esc(L.he)}</div><h2>${esc(s.title)}</h2></div><p class="note he" dir="rtl">${esc(heFix(s.note))}</p>
+  g.innerHTML = `<div><div class="eyebrow">${esc(L.en)}</div><h2>${esc(s.title)}</h2></div><p class="note">${esc(EN_NOTE[s.id] || '')}</p>
     <div class="engine-box"><b>Status engine</b><p>On-device keywords first, in Hebrew and English. ${esc(eng)}</p></div>
-    <div class="jump">${LANES.map(l => `<div class="jump-lane"><p class="he" dir="rtl">${esc(l.he)}</p><div class="jump-btns">${SCREENS.filter(x => x.lane === l.id).map(x => `<button type="button" data-jump="${x.id}" ${x.id === S.cur ? 'aria-current="true"' : ''}>${esc(x.title)}</button>`).join('')}</div></div>`).join('')}</div>`;
+    <div class="jump">${LANES.map(l => `<div class="jump-lane"><p class="jl">${esc(l.en)}</p><div class="jump-btns">${SCREENS.filter(x => x.lane === l.id).map(x => `<button type="button" data-jump="${x.id}" ${x.id === S.cur ? 'aria-current="true"' : ''}>${esc(x.title)}</button>`).join('')}</div></div>`).join('')}</div>`;
 }
 function rerender() { S.boardDirty = true; if (S.view === 'proto') renderProto(true); }
 function go(id, push = true) {
@@ -2315,7 +2499,7 @@ $('#board').addEventListener('click', e => {
   const so = e.target.closest('[data-story-open]');
   if (so && has(STORIES, so.dataset.storyOpen)) { S.story = { who: so.dataset.storyOpen, i: 0 }; S.hist = []; S.cur = 'story'; setView('proto'); window.scrollTo(0, 0); return; }
   const tr = e.target.closest('[data-try-open]');
-  if (tr && TRY[+tr.dataset.tryOpen]) { S.prompt = TRY[+tr.dataset.tryOpen].he; S.hist = []; S.cur = 'create'; setView('proto'); window.scrollTo(0, 0); imagine(); return; }
+  if (tr && TRY[+tr.dataset.tryOpen]) { S.prompt = TRY[+tr.dataset.tryOpen].en; S.hist = []; S.cur = 'create'; setView('proto'); window.scrollTo(0, 0); imagine(); return; }
   const b = e.target.closest('[data-open]'); if (!b) return; S.hist = []; S.cur = b.dataset.open; setView('proto'); window.scrollTo(0, 0); });
 $('#guide').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (b) go(b.dataset.jump); });
 const ph = $('#pphone');
@@ -2338,7 +2522,7 @@ ph.addEventListener('click', e => {
     if (d.snav === 'next') { if (S.story.i + 1 < n) S.story.i++; else if (o + 1 < STORY_ORDER.length) S.story = { who: STORY_ORDER[o + 1], i: 0 }; else { go('home'); return; } }
     else { if (S.story.i > 0) S.story.i--; else if (o > 0) S.story = { who: STORY_ORDER[o - 1], i: STORIES[STORY_ORDER[o - 1]].length - 1 }; }
     S.boardDirty = true; renderProto(false); return; }
-  if (d.try && TRY[+d.try]) { S.prompt = TRY[+d.try].he; if (S.cur !== 'create') go('create'); imagine(); return; }
+  if (d.try && TRY[+d.try]) { S.prompt = TRY[+d.try].en; if (S.cur !== 'create') go('create'); imagine(); return; }
   if (d.act === 'photoreal') { S.photoNote = true; rerender(); return; }
   if (d.vis) { S.vis = d.vis; rerender(); return; }
   if (d.flag) { S[d.flag] = !S[d.flag]; rerender(); return; }
@@ -2376,26 +2560,37 @@ function route() {
 if (HAS3D) { try { const t = document.createElement('canvas'); HAS3D = !!(t.getContext('webgl2') || t.getContext('webgl')); } catch (e) { HAS3D = false; } }
 
 /* ---- ?demo: one live avatar + a status box (keywords on the device, no AI call) */
+const EN_NOTE = {"splash": "The opening screen: the logo, the motto and the crew's four avatars waving. Get started begins sign-up.", "signup": "A normal sign-up: name, username, email and password. The avatar is built in the next steps.", "upload": "Upload a face photo and a full-body photo. In the prototype the photo stays in your browser and is never sent anywhere.", "details": "Appearance details that guide the avatar: height, age, build, skin tone, hair, eyes and clothing style.", "generating": "AI builds the avatar from the photos and the details, step by step.", "style": "The same character in four drawing styles. The photoreal card stays empty on purpose.", "meet": "The avatar is ready, live in 3D. It wears the clothes from your photo until a status says otherwise. Drag to turn it.", "home": "The feed: stories from everyone and from the whole crew together, a Now row of live animated statuses, and posts with avatar tags.", "story": "Stories together and apart: each friend has a story from their own world, and The crew is the shared one.", "create": "The heart of the app: type any status in English or Hebrew, and your avatar acts out the feeling, the action, the food and the place.", "scene": "Pick one of four variations of the scene. Regenerate makes new angles and poses.", "editor": "The story editor: a status sticker, location, music and tags. Share posts it and updates your profile status.", "studio": "The studio: change outfits, moods and drawing style, or try example prompts that change the hair or turn you into someone else.", "myprofile": "@koralz's profile: the live avatar plays the current status, with Highlights and a grid of moments below.", "editstatus": "Edit profile and status: bio, current status, who sees it, and approval before others tag your avatar.", "pnico": "@nico's profile: a product designer. His live status comes from the office.", "pjuno": "@juno's profile: a kids' party host. Her live status comes from a birthday party.", "pzara": "@zara's profile: a creator and influencer. Her live status comes from today's shoot.", "explore": "Discover avatar scenes by place, mood and trend.", "dms": "Messages: each avatar's head animates with its status, and you can react with your own avatar.", "activity": "Notifications, including a request for approval before anyone puts your avatar in a scene. No approval, no tag."};
 function demoBoot() {
   document.body.classList.add('demo');
-  const CH = ['Ramen in Kyoto, so happy', 'Dancing at a festival', 'Coffee at the café, tired', 'Coding late at the startup', 'Feeling like a mermaid at the beach', 'Karaoke night!'];
+  const CH = ['Bored at home, literally climbing the walls', 'Not feeling well, got a cold', 'Finished my last exam of the degree, so happy!', 'Dreaming about my next vacation in Thailand'];
+  const mo = +(new URLSearchParams(location.search).get('moment') || 0);
+  const card = mo >= 1 && mo <= CH.length;
+  if (card) document.body.classList.add('card');
   const box = document.createElement('div'); box.className = 'dm';
-  box.innerHTML = `<div class="dm-stage" id="dmStage"></div>
+  box.innerHTML = card ? `<div class="dm-stage" id="dmStage"></div>` : `<div class="dm-stage" id="dmStage"></div>
     <div><form id="dmForm" autocomplete="off"><input id="dmIn" maxlength="120" aria-label="Your status" placeholder="Type a status… e.g. sushi at the beach"><button type="submit">Animate</button></form>
     <div class="dm-chips" style="margin-top:8px">${CH.map(c => `<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;
   document.body.appendChild(box);
   const stage = $('#dmStage');
   function show(text) {
     const p = parseLocal(clean(text).slice(0, 120)); p.with = [];
+    Object.assign(S.me, { mood: 'happy', fantasy: 'none', outfitLocked: false }); // each status starts fresh
     applyStatus(p); S.me.with = [];
     if (!HAS3D) { stage.innerHTML = `<div class="dm-no3d">This demo needs WebGL. Status read as: ${esc(S.me.caption)}</div>`; return; }
     detachLive();
     stage.innerHTML = live(meSpec('full'), 'Animated avatar: ' + S.me.caption) + `<div class="dm-cap">${esc(S.me.caption)}<small>${esc(MOODS[S.me.mood][1] + ' ' + MOODS[S.me.mood][0] + ' · ' + LOCS[S.me.location][0])}</small></div>`;
     attachLive(stage.querySelector('.live'));
   }
+  window.addEventListener('resize', () => { const s = stage.querySelector('.live'); if (s && LV.slot) attachLive(s); });
+  if (card) {
+    show(CH[mo - 1]);
+    /* gallery card: only render while it is on screen */
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { const s = stage.querySelector('.live'); if (!s) return; if (e.isIntersecting) attachLive(s); else detachLive(); })).observe(stage);
+    return;
+  }
   $('#dmForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#dmIn').value; if (clean(v)) show(v); });
   box.querySelector('.dm-chips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { $('#dmIn').value = b.dataset.c; show(b.dataset.c); } });
-  window.addEventListener('resize', () => { const s = stage.querySelector('.live'); if (s) attachLive(s); });
   show(CH[0]);
 }
 if (/[?&]demo\b/.test(location.search)) demoBoot(); else route();
