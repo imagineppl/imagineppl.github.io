@@ -61,7 +61,7 @@ h1 em{font-style:normal;background:var(--ring);-webkit-background-clip:text;back
 @media (max-width:860px){.hero{grid-template-columns:1fr;padding-block-start:36px}.demo .frame{aspect-ratio:3/4}}
 
 /* moments gallery */
-.moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
 @media (max-width:860px){.moments{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .mo{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .mo iframe{display:block;width:100%;aspect-ratio:3/4;border:0;background:linear-gradient(135deg,var(--ground-2),var(--ground))}
@@ -131,7 +131,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
     </div>
     <div class="demo">
-      <iframe class="frame" src="prototype/?demo&v=3" title="Live demo: type a status and the avatar animates" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+      <iframe class="frame" src="prototype/?demo&v=4" title="Live demo: type a status and the avatar animates" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
       <p class="note">Live demo. Type a status or tap an example, then drag the avatar to turn it.</p>
     </div>
   </div>
@@ -139,12 +139,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="moments" aria-labelledby="moments-h">
     <div class="wrap">
       <h2 id="moments-h">One sentence, one scene</h2>
-      <p class="sub">Four real statuses, each turned into a short animated moment. They play on their own; drag one to turn the avatar. You can try them in the demo above too.</p>
+      <p class="sub">Six real statuses, each turned into a short animated moment. They play on their own; drag one to turn the avatar. You can try them in the demo above too.</p>
       <ul class="moments">
-        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=1&amp;v=3" title="The avatar, bored at home, climbs up a wall" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Bored at home, literally climbing the walls”<small>Climbs the wall, pulls a silly face, slides back down</small></figcaption></figure></li>
-        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=2&amp;v=3" title="The avatar sits in bed with a cold, a red nose and tissues" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Not feeling well, got a cold”<small>In bed with a red nose, tissues everywhere</small></figcaption></figure></li>
-        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=3&amp;v=3" title="The avatar in a graduation gown jumps and throws the cap, with confetti" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Finished my last exam of the degree, so happy!”<small>Gown on, cap in the air, confetti</small></figcaption></figure></li>
-        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=4&amp;v=3" title="The avatar daydreams, with thought bubbles of a Thai beach, a temple and palm trees" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Dreaming about my next vacation in Thailand”<small>A beach, a temple and palm trees float by</small></figcaption></figure></li>
+        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=1&amp;v=4" title="The avatar, bored at home, climbs up a wall" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Bored at home, literally climbing the walls”<small>Climbs the wall, pulls a silly face, slides back down</small></figcaption></figure></li>
+        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=2&amp;v=4" title="The avatar sits in bed with a cold, a red nose and tissues" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Not feeling well, got a cold”<small>In bed with a red nose, tissues everywhere</small></figcaption></figure></li>
+        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=3&amp;v=4" title="The avatar in a graduation gown jumps and throws the cap, with confetti" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Finished my last exam of the degree, so happy!”<small>Gown on, cap in the air, confetti</small></figcaption></figure></li>
+        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=4&amp;v=4" title="The avatar daydreams, with thought bubbles of a Thai beach, a temple and palm trees" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Dreaming about my next vacation in Thailand”<small>A beach, a temple and palm trees float by</small></figcaption></figure></li>
+        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=5&amp;v=4" title="Koral and Gadi sit at a café table with coffee, talking business" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“Talking business over coffee with @gadi”<small>Two avatars at a café table, taking turns to talk</small></figcaption></figure></li>
+        <li><figure class="mo"><iframe src="prototype/?demo&amp;moment=6&amp;v=4" title="The four friends at a pub clink beer mugs and laugh" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><figcaption>“The crew went out for a beer”<small>Four friends at the pub: clink, sip, laugh</small></figcaption></figure></li>
       </ul>
     </div>
   </section>
