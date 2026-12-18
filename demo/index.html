@@ -201,9 +201,11 @@ const SCENES = [
   { id: 'cowork',   img: 'img/cowork.jpg',   status: 'Deep in code at a coworking space', chip: '💻 Coworking', keys: /work|code|laptop|office|עבודה|לפטופ/i, outfit: 'casual' },
   { id: 'jaffa',    img: 'img/jaffa.jpg',    status: 'Walking the old alleys of Jaffa', chip: '🏛️ Old Jaffa', keys: /jaffa|יפו|alley|walk/i },
   { id: 'thailand', img: 'img/thailand.jpg', status: 'Finally on the beach in Thailand', chip: '🌴 Thailand', keys: /thai|תאילנד|vacation|חופש|island/i, outfit: 'casual' },
+  { id: 'japan',    img: 'img/japan.jpg',    status: 'Ramen night in Tokyo, in a kimono 🍜', chip: '🍜 Ramen in Japan', keys: /japan|tokyo|kyoto|ramen|kimono|יפן|טוקיו|ראמן|קימונו/i, outfit: 'evening', place: 'Tokyo' },
+  { id: 'gadi',     img: 'img/gadi.jpg',     status: 'Talking business over coffee with @gadi', chip: '🤝 Coffee with Gadi', keys: /gadi|גדי|business|עסקים/i, outfit: 'casual', with: 'gadi' },
 ];
 const FRIENDS = [
-  { h: 'gadi.b', c: '#7A5CFF' }, { h: 'noa.s', c: '#E0607E' }, { h: 'tom.k', c: '#2BA889' }, { h: 'shira', c: '#D98A2B' }, { h: 'eden.r', c: '#4E8DE0' },
+  { h: 'gadi', c: '#7A5CFF' }, { h: 'noa.s', c: '#E0607E' }, { h: 'tom.k', c: '#2BA889' }, { h: 'shira', c: '#D98A2B' }, { h: 'eden.r', c: '#4E8DE0' },
 ];
 const OUTFITS = { leather: 'Leather jacket', evening: 'Evening wear', casual: 'Casual', sport: 'Sportswear' };
 
@@ -233,7 +235,7 @@ function postHTML(p, i) {
     ? `<div class="duo"><figure><img src="${ME.source}" alt="Maya's source photo"><figcaption>Source photo</figcaption></figure><figure><img src="${ME.identity}" alt="Maya's AI identity"><figcaption>AI identity</figcaption></figure></div>`
     : `<img src="${p.img}" alt="${esc(p.status)}" loading="lazy">`;
   return `<article class="post${p.fresh ? ' new' : ''}" data-i="${i}">
-    <div class="ph">${avatar(ME.handle)}<div class="who"><b>${ME.handle}</b><span>${p.place || 'Tel Aviv'} · ${ago(p.t)}</span></div><span class="aitag">AI MOMENT</span></div>
+    <div class="ph">${avatar(ME.handle)}<div class="who"><b>${ME.handle}${p.with ? ` <span style="font-weight:400;color:var(--ink3)">with</span> ${esc(p.with)}` : ''}</b><span>${p.place || 'Tel Aviv'} · ${ago(p.t)}</span></div><span class="aitag">AI MOMENT</span></div>
     <div class="media" data-like>${media}<div class="heart">♥</div></div>
     <div class="acts">
       <button type="button" data-like class="${p.liked ? 'liked' : ''}" aria-pressed="${p.liked}" aria-label="Like">${ICON.heart}<span>${p.likes}</span></button>
@@ -346,7 +348,7 @@ async function generate(sh, text, scene, outfit) {
     <button type="button" class="go" id="post">Post to feed</button>
     <button type="button" class="ghost" id="again">Try another</button>`);
   g.querySelector('#post').onclick = () => {
-    posts.unshift({ kind: 'moment', img: scene.img, status: text, engine, n: sceneNo++, secs, t: Date.now(), likes: 0, comments: 0, liked: false, fresh: true });
+    posts.unshift({ kind: 'moment', img: scene.img, status: text, with: scene.with, place: scene.place, engine, n: sceneNo++, secs, t: Date.now(), likes: 0, comments: 0, liked: false, fresh: true });
     sh.remove(); tab = 'feed'; render(); toast('Posted. Your friends can see it now.');
   };
   g.querySelector('#again').onclick = () => { sh.remove(); openCreate(); };
@@ -375,7 +377,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') document.que
   const ok = await Promise.all(SCENES.map(s => exists(s.img)));
   available = SCENES.filter((_, i) => ok[i]);
   const H = 3600e3;
-  available.slice(0, 4).forEach((s, i) => posts.push({ kind: 'moment', img: s.img, status: s.status, engine: i % 2 ? 'Midjourney v7' : 'Nano Banana', n: sceneNo - 1 - i, t: Date.now() - (i + 1) * 5 * H, likes: 48 + i * 17, comments: 6 + i * 3, liked: false, secs: (5.8 + i * 0.7).toFixed(1) }));
+  available.slice(0, 4).forEach((s, i) => posts.push({ kind: 'moment', img: s.img, status: s.status, with: s.with, place: s.place, engine: i % 2 ? 'Midjourney v7' : 'Nano Banana', n: sceneNo - 1 - i, t: Date.now() - (i + 1) * 5 * H, likes: 48 + i * 17, comments: 6 + i * 3, liked: false, secs: (5.8 + i * 0.7).toFixed(1) }));
   posts.push({ kind: 'identity', status: 'New identity unlocked ✨ Same me, any moment.', engine: 'Nano Banana', n: 1, t: Date.now() - 52 * H, likes: 213, comments: 41, liked: false });
   render();
 })();

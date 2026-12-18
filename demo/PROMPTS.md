@@ -16,3 +16,12 @@ Start every prompt with:
 | `cowork.jpg` | Working on a laptop in a bright coworking space, casual sweatshirt, focused and smiling. |
 | `jaffa.jpg` | Walking through the old stone alleys of Jaffa in the afternoon, black leather jacket. |
 | `thailand.jpg` | Standing on a white sand beach in Thailand with long-tail boats behind her, casual summer clothes. |
+
+## New scenes
+
+| File | Prompt | Reference images |
+|---|---|---|
+| `japan.jpg` | Eating ramen at a small wooden ramen bar in Tokyo at night, wearing a traditional kimono, steam rising from the bowl, warm lantern light, chopsticks in hand, smiling. | Identity photo |
+| `gadi.jpg` | Image 1 is her, image 2 is her friend. Both of them sit at a café table in Tel Aviv with coffee, talking business and laughing, both fully dressed in smart casual clothes. Keep both faces identical to the references. | Her photo + a face photo of the friend |
+
+Tip: give the model a clear, well-lit face photo of each person. A face crop is enough, and the model invents the clothes.
