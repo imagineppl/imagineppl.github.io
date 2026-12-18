@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ImaginePPL · Social demo</title>
+<meta name="description" content="A clickable demo of ImaginePPL: a social network where every post is an AI moment of your locked identity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap">
+<style>
+:root{
+  --bg:#0E0D0B; --bg2:#15130F; --panel:#1B1915; --line:#2C281F; --line2:#433C2D;
+  --ink:#F3EEE5; --ink2:#B3AA97; --ink3:#7F786A;
+  --gold:#E2BE79; --gold2:#B98A3E; --gold-ink:#1C1406; --like:#FF5C6C;
+  --grad:linear-gradient(180deg,#EDCF8E,#C99A4C);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --serif:"Playfair Display",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(900px 500px at 50% -100px,#2A2418,transparent 70%),#080706;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* page layout: phone on the left, explainer on the right (desktop); phone only (mobile) */
+.page{min-height:100%;display:flex;gap:56px;align-items:center;justify-content:center;padding:28px 20px}
+.side{max-width:380px}
+.side .logo{font-weight:700;font-size:26px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.side .logo b{color:var(--gold)}
+.side h1{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.05;margin:18px 0 12px}
+.side h1 em{color:var(--gold)}
+.side p{color:var(--ink2);margin:0 0 14px}
+.side ol{color:var(--ink2);padding-inline-start:20px;margin:0 0 18px}
+.side li{margin-bottom:6px}
+.side .links{display:flex;gap:14px;font-size:14px}
+.side .links a{color:var(--gold)}
+.sim{display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--ink3)}
+@media (max-width:900px){.side{display:none}.page{padding:0}}
+
+.phone{position:relative;width:390px;height:min(844px,calc(100vh - 56px));border-radius:46px;background:var(--bg);border:10px solid #000;box-shadow:0 0 0 1px #2a2a2a,0 50px 100px -30px rgba(0,0,0,.9);overflow:hidden;display:flex;flex-direction:column}
+@media (max-width:900px){.phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}}
+
+/* app chrome */
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--line);background:rgba(14,13,11,.92);backdrop-filter:blur(10px);z-index:3}
+.bar .logo{font-weight:700;font-size:21px;letter-spacing:-.02em}
+.bar .logo b{color:var(--gold)}
+.engine{display:flex;background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:3px}
+.engine button{font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:999px;color:var(--ink3)}
+.engine button[aria-pressed="true"]{background:var(--grad);color:var(--gold-ink)}
+.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.tabs{display:flex;justify-content:space-around;align-items:center;border-top:1px solid var(--line);padding:8px 0 max(10px,env(safe-area-inset-bottom));background:var(--bg)}
+.tabs button{display:grid;place-items:center;gap:2px;font-size:10.5px;color:var(--ink3);min-width:64px;min-height:44px}
+.tabs button[aria-current="page"]{color:var(--ink)}
+.tabs .plus{width:46px;height:34px;border-radius:11px;background:var(--grad);color:var(--gold-ink);font-size:24px;line-height:1;display:grid;place-items:center;min-width:0}
+
+/* stories */
+.stories{display:flex;gap:14px;padding:12px 14px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.story{flex:none;display:grid;justify-items:center;gap:5px;font-size:11px;color:var(--ink2);width:64px}
+.ring{width:62px;height:62px;border-radius:50%;padding:2px;background:conic-gradient(var(--gold),#C9744C,var(--gold))}
+.ring.seen{background:var(--line2)}
+.av{width:100%;height:100%;border-radius:50%;border:2px solid var(--bg);object-fit:cover;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+
+/* posts */
+.post{border-bottom:1px solid var(--line);padding-bottom:10px}
+.post.new{animation:drop .5s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.ph .av{width:34px;height:34px;border:0;font-size:13px;flex:none}
+.ph .who{flex:1;min-width:0}
+.ph .who b{display:block;font-size:14px}
+.ph .who span{font-size:12px;color:var(--ink3)}
+.aitag{font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--gold);border:1px solid var(--gold2);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.media{position:relative;aspect-ratio:4/5;background:#000;overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media .duo{display:grid;grid-template-columns:1fr 1fr;height:100%;gap:2px}
+.media .duo figure{margin:0;position:relative}
+.media .duo figcaption{position:absolute;left:8px;bottom:8px;font-size:11px;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:999px}
+.heart{position:absolute;inset:0;display:grid;place-items:center;font-size:90px;color:#fff;opacity:0;pointer-events:none;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+.heart.pop{animation:pop .8s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.1)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.acts{display:flex;gap:16px;align-items:center;padding:10px 14px 4px}
+.acts button{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);min-height:32px}
+.acts button svg{width:24px;height:24px}
+.acts .liked{color:var(--like)}
+.acts .liked svg{fill:var(--like);stroke:var(--like)}
+.acts .sp{flex:1}
+.cap{padding:2px 14px;margin:0;font-size:14px}
+.cap b{margin-right:6px}
+.meta{padding:4px 14px 0;font-size:11.5px;color:var(--ink3);display:flex;gap:6px;flex-wrap:wrap}
+.meta i{font-style:normal;color:var(--ink2)}
+
+/* create sheet */
+.sheet{position:absolute;inset:0;background:var(--bg);z-index:5;display:flex;flex-direction:column;animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheet-h h2{margin:0;font-size:16px}
+.sheet-h button{color:var(--ink2);font-size:14px;min-height:36px;padding:0 4px}
+.sheet .body{flex:1;overflow-y:auto;padding:14px 16px 24px;display:flex;flex-direction:column;gap:14px}
+.idcard{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.idcard img{width:54px;height:54px;border-radius:10px;object-fit:cover;object-position:50% 20%}
+.idcard b{display:block;font-size:14px}
+.idcard span{font-size:12px;color:var(--ok,#7BD389)}
+textarea{width:100%;min-height:92px;resize:none;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:12px;font-size:15px;line-height:1.5}
+textarea:focus{border-color:var(--gold2);outline:none}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 -6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--ink2);background:var(--panel)}
+.chips button[aria-pressed="true"]{background:var(--grad);color:var(--gold-ink);border-color:transparent;font-weight:600}
+.go{width:100%;min-height:50px;border-radius:14px;background:var(--grad);color:var(--gold-ink);font-weight:700;font-size:15.5px;box-shadow:0 10px 26px -12px rgba(226,190,121,.6)}
+.go:disabled{opacity:.5;cursor:not-allowed}
+.ghost{width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line2);font-weight:600}
+
+/* generation */
+.gen{display:flex;flex-direction:column;gap:12px}
+.gen .media{border-radius:16px}
+.gen .media img{filter:blur(28px) saturate(.6) brightness(.7);transform:scale(1.15);transition:filter 2.2s ease-out,transform 2.2s ease-out}
+.gen .media.sharp img{filter:none;transform:none}
+.gen .media .noise{position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 40%,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);mix-blend-mode:overlay;transition:opacity 1.5s}
+.gen .media.sharp .noise{opacity:0}
+.stages{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px}
+.stages li{display:flex;gap:10px;align-items:center;color:var(--ink3)}
+.stages li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);flex:none}
+.stages li.on{color:var(--ink)}
+.stages li.on::before{border-color:var(--gold);border-top-color:transparent;animation:spin .8s linear infinite}
+.stages li.done{color:var(--ink2)}
+.stages li.done::before{background:var(--gold);border-color:var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stages small{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink3)}
+.prog{height:4px;background:var(--panel);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--grad);transition:width .2s linear}
+.note{font-size:12.5px;color:var(--ink3);margin:0}
+
+/* profile */
+.prof{padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+.prof-top{display:flex;gap:16px;align-items:center}
+.prof-top .av{width:84px;height:84px;border:0;flex:none}
+.prof-top h2{margin:0;font-size:19px}
+.prof-top p{margin:2px 0 0;color:var(--ink2);font-size:13.5px}
+.statsrow{display:flex;justify-content:space-around;border-block:1px solid var(--line);padding:10px 0}
+.statsrow div{text-align:center;font-size:12px;color:var(--ink3)}
+.statsrow b{display:block;font-size:17px;color:var(--ink)}
+.idpair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.idpair figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1}
+.idpair img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.idpair figcaption{position:absolute;left:8px;bottom:8px;font-size:11px;background:rgba(0,0,0,.65);padding:2px 8px;border-radius:999px}
+.gridm{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 -16px}
+.gridm img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font-size:13px;z-index:8;white-space:nowrap;animation:up .25s ease-out}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="side">
+    <a class="logo" href="../v2/">imagine<b>PPL</b></a>
+    <h1>The feed where <em>you</em> are the photo.</h1>
+    <p>Type what you're doing. Your locked AI identity appears in that moment, in a photo your friends see in their feed.</p>
+    <ol>
+      <li>Tap <b>+</b> and pick a status, or write your own.</li>
+      <li>Choose an engine and an outfit, then generate.</li>
+      <li>Post it, then like it with a double tap.</li>
+    </ol>
+    <p><span class="sim">Demo mode · results are pre-generated</span></p>
+    <div class="links"><a href="../v2/">Website</a><a href="../studio/">Live AI Studio</a></div>
+  </aside>
+
+  <div class="phone" id="app">
+    <div class="bar">
+      <span class="logo">imagine<b>PPL</b></span>
+      <div class="engine" role="group" aria-label="Image engine">
+        <button type="button" data-e="Nano Banana" aria-pressed="true">Nano Banana</button>
+        <button type="button" data-e="Midjourney v7">Midjourney</button>
+      </div>
+    </div>
+    <div class="scroll" id="view"></div>
+    <nav class="tabs" aria-label="App">
+      <button type="button" data-tab="feed" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Feed</button>
+      <button type="button" class="plus" id="plus" aria-label="Create a moment">+</button>
+      <button type="button" data-tab="profile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
+    </nav>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ---------- content ----------
+   SCENES are the pre-generated results. Add a file to img/ and a row here, and it shows up
+   in the suggestions and can be matched from free text. A row whose image is missing is skipped. */
+const ME = { handle: 'maya.levi', name: 'Maya', identity: 'img/identity.jpg', source: 'img/source.jpg' };
+const SCENES = [
+  { id: 'cafe',     img: 'img/cafe.jpg',     status: 'Rushing to a meeting at a busy café in Tel Aviv, coffee in hand, smiling into the sun', chip: '☕ Café in Tel Aviv', keys: /caf|coffee|קפה|meeting|פגישה/i, outfit: 'leather' },
+  { id: 'carmel',   img: 'img/carmel.jpg',   status: 'Morning coffee at the Carmel Market', chip: '🍊 Carmel Market', keys: /market|carmel|שוק/i },
+  { id: 'beach',    img: 'img/beach.jpg',    status: 'Running along the Tel Aviv beach at sunset', chip: '🌅 Beach run', keys: /beach|run|sunset|ים|חוף|ריצה/i, outfit: 'sport' },
+  { id: 'rooftop',  img: 'img/rooftop.jpg',  status: 'Birthday dinner with the crew on a rooftop', chip: '🎂 Rooftop birthday', keys: /birthday|rooftop|dinner|party|יום הולדת|גג/i, outfit: 'evening' },
+  { id: 'grad',     img: 'img/grad.jpg',     status: 'Finished my last exam of the degree, so happy!', chip: '🎓 Last exam done', keys: /exam|degree|graduat|מבחן|תואר/i, outfit: 'casual' },
+  { id: 'cowork',   img: 'img/cowork.jpg',   status: 'Deep in code at a coworking space', chip: '💻 Coworking', keys: /work|code|laptop|office|עבודה|לפטופ/i, outfit: 'casual' },
+  { id: 'jaffa',    img: 'img/jaffa.jpg',    status: 'Walking the old alleys of Jaffa', chip: '🏛️ Old Jaffa', keys: /jaffa|יפו|alley|walk/i },
+  { id: 'thailand', img: 'img/thailand.jpg', status: 'Finally on the beach in Thailand', chip: '🌴 Thailand', keys: /thai|תאילנד|vacation|חופש|island/i, outfit: 'casual' },
+];
+const FRIENDS = [
+  { h: 'gadi.b', c: '#7A5CFF' }, { h: 'noa.s', c: '#E0607E' }, { h: 'tom.k', c: '#2BA889' }, { h: 'shira', c: '#D98A2B' }, { h: 'eden.r', c: '#4E8DE0' },
+];
+const OUTFITS = { leather: 'Leather jacket', evening: 'Evening wear', casual: 'Casual', sport: 'Sportswear' };
+
+/* ---------- state ---------- */
+let engine = 'Nano Banana', tab = 'feed', available = [];
+const posts = [];          // newest first
+let sceneNo = 412;
+
+/* ---------- utils ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const exists = src => new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = src; });
+const ago = t => { const s = (Date.now() - t) / 1000; return s < 60 ? 'now' : s < 3600 ? Math.floor(s / 60) + 'm' : s < 86400 ? Math.floor(s / 3600) + 'h' : Math.floor(s / 86400) + 'd'; };
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; $('#app').append(d); setTimeout(() => d.remove(), 2200); }
+const avatar = (h, c) => h === ME.handle ? `<span class="av"><img src="${ME.identity}" alt=""></span>`
+  : `<span class="av" style="background:${c}">${h[0].toUpperCase()}</span>`;
+const ICON = {
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 5.6 5 5 0 0 1 21.2 11C19 15.6 12 20 12 20z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+};
+
+/* ---------- feed ---------- */
+function postHTML(p, i) {
+  const media = p.kind === 'identity'
+    ? `<div class="duo"><figure><img src="${ME.source}" alt="Maya's source photo"><figcaption>Source photo</figcaption></figure><figure><img src="${ME.identity}" alt="Maya's AI identity"><figcaption>AI identity</figcaption></figure></div>`
+    : `<img src="${p.img}" alt="${esc(p.status)}" loading="lazy">`;
+  return `<article class="post${p.fresh ? ' new' : ''}" data-i="${i}">
+    <div class="ph">${avatar(ME.handle)}<div class="who"><b>${ME.handle}</b><span>${p.place || 'Tel Aviv'} · ${ago(p.t)}</span></div><span class="aitag">AI MOMENT</span></div>
+    <div class="media" data-like>${media}<div class="heart">♥</div></div>
+    <div class="acts">
+      <button type="button" data-like class="${p.liked ? 'liked' : ''}" aria-pressed="${p.liked}" aria-label="Like">${ICON.heart}<span>${p.likes}</span></button>
+      <button type="button" data-cmt aria-label="Comments">${ICON.chat}<span>${p.comments}</span></button>
+      <span class="sp"></span>
+      <button type="button" data-share aria-label="Share">${ICON.send}</button>
+    </div>
+    <p class="cap"><b>${ME.handle}</b>${esc(p.status)}</p>
+    <div class="meta"><i>${p.engine}</i>·<span>identity @${ME.handle} locked</span>·<span>scene #${p.n}</span>${p.secs ? `·<span>${p.secs}s</span>` : ''}</div>
+  </article>`;
+}
+function renderFeed() {
+  const st = `<div class="stories">
+    <div class="story"><div class="ring"><span class="av"><img src="${ME.identity}" alt=""></span></div>Your story</div>
+    ${FRIENDS.map((f, i) => `<div class="story"><div class="ring${i > 2 ? ' seen' : ''}"><span class="av" style="background:${f.c}">${f.h[0].toUpperCase()}</span></div>${f.h}</div>`).join('')}
+  </div>`;
+  $('#view').innerHTML = st + posts.map(postHTML).join('');
+  posts.forEach(p => p.fresh = false);
+}
+function like(i, fromDouble) {
+  const p = posts[i]; if (fromDouble && p.liked) return pop(i);
+  p.liked = !p.liked; p.likes += p.liked ? 1 : -1;
+  const b = $(`.post[data-i="${i}"] .acts [data-like]`);
+  b.classList.toggle('liked', p.liked); b.setAttribute('aria-pressed', p.liked); b.querySelector('span').textContent = p.likes;
+  if (p.liked) pop(i);
+}
+function pop(i) { const h = $(`.post[data-i="${i}"] .heart`); h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop'); }
+
+/* ---------- profile ---------- */
+function renderProfile() {
+  const moments = posts.filter(p => p.kind !== 'identity');
+  $('#view').innerHTML = `<div class="prof">
+    <div class="prof-top"><span class="av"><img src="${ME.identity}" alt=""></span><div><h2>${ME.name}</h2><p>@${ME.handle} · Tel Aviv</p><p>Identity locked · Realistic style</p></div></div>
+    <div class="statsrow"><div><b>${moments.length}</b>moments</div><div><b>1.2k</b>friends</div><div><b>${posts.reduce((a, p) => a + p.likes, 0)}</b>likes</div></div>
+    <p class="lbl">Identity base</p>
+    <div class="idpair"><figure><img src="${ME.source}" alt="Source photo"><figcaption>Source</figcaption></figure><figure><img src="${ME.identity}" alt="AI identity"><figcaption>Locked identity</figcaption></figure></div>
+    <p class="lbl">Moments</p>
+    <div class="gridm">${moments.map(p => `<img src="${p.img}" alt="${esc(p.status)}" loading="lazy">`).join('')}</div>
+  </div>`;
+}
+
+function render() {
+  document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-current', b.dataset.tab === tab ? 'page' : 'false'));
+  tab === 'feed' ? renderFeed() : renderProfile();
+  $('#view').scrollTop = 0;
+}
+
+/* ---------- create + simulated generation ---------- */
+function match(text) {
+  const t = text.trim();
+  return available.find(s => s.status === t) || available.find(s => s.keys.test(t)) || null;
+}
+function openCreate() {
+  const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', 'Create a moment');
+  let outfit = 'leather';
+  sh.innerHTML = `<div class="sheet-h"><button type="button" data-x>Cancel</button><h2>New moment</h2><span style="width:48px"></span></div>
+    <div class="body">
+      <div class="idcard"><img src="${ME.identity}" alt=""><div><b>@${ME.handle}</b><span>✓ Identity locked · ${engine}</span></div></div>
+      <textarea id="st" maxlength="280" placeholder="What are you doing right now? Where?"></textarea>
+      <p class="lbl">Try</p>
+      <div class="chips" id="sug">${available.map(s => `<button type="button" data-s="${s.id}">${s.chip}</button>`).join('')}</div>
+      <p class="lbl">Outfit</p>
+      <div class="chips" id="out">${Object.entries(OUTFITS).map(([k, v]) => `<button type="button" data-o="${k}" aria-pressed="${k === outfit}">${v}</button>`).join('')}</div>
+      <button type="button" class="go" id="gen">✨ Generate with ${engine}</button>
+      <p class="note" id="hint"></p>
+    </div>`;
+  $('#app').append(sh);
+  const st = sh.querySelector('#st');
+  const setOutfit = o => { outfit = o; sh.querySelectorAll('#out button').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === o)); };
+  sh.querySelector('[data-x]').onclick = () => sh.remove();
+  sh.querySelector('#sug').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; const s = available.find(x => x.id === b.dataset.s); st.value = s.status; if (s.outfit) setOutfit(s.outfit); };
+  sh.querySelector('#out').onclick = e => { const b = e.target.closest('[data-o]'); if (b) setOutfit(b.dataset.o); };
+  sh.querySelector('#gen').onclick = () => {
+    const text = st.value.trim();
+    if (!text) { sh.querySelector('#hint').textContent = 'Write a status, or tap one of the suggestions.'; st.focus(); return; }
+    const scene = match(text);
+    if (!scene) { sh.querySelector('#hint').textContent = 'In this demo, results are pre-generated. Pick one of the suggestions above.'; return; }
+    generate(sh, text, scene, outfit);
+  };
+  st.focus();
+}
+
+async function generate(sh, text, scene, outfit) {
+  const body = sh.querySelector('.body');
+  const STAGES = [
+    ['Reading your status', 500],
+    [`Locking identity @${ME.handle}`, 700],
+    [`Rendering with ${engine}`, engine.startsWith('Mid') ? 3200 : 2400],
+    ['Upscaling and checking the face', 700],
+  ];
+  body.innerHTML = `<div class="gen">
+    <div class="media" id="gm"><img src="${scene.img}" alt=""><div class="noise"></div></div>
+    <div class="prog"><i id="pb"></i></div>
+    <ol class="stages">${STAGES.map(([t]) => `<li>${t}<small></small></li>`).join('')}</ol>
+  </div>`;
+  const lis = body.querySelectorAll('.stages li'), pb = body.querySelector('#pb');
+  const total = STAGES.reduce((a, s) => a + s[1], 0); let done = 0; const t0 = performance.now();
+  for (let i = 0; i < STAGES.length; i++) {
+    lis[i].className = 'on';
+    if (i === 2) setTimeout(() => body.querySelector('#gm').classList.add('sharp'), STAGES[2][1] * .25);
+    const d = STAGES[i][1] * (0.85 + Math.random() * 0.3), s0 = performance.now();
+    while (performance.now() - s0 < d) { pb.style.width = ((done + (performance.now() - s0)) / total * 100).toFixed(1) + '%'; await sleep(60); }
+    done += STAGES[i][1]; lis[i].className = 'done'; lis[i].querySelector('small').textContent = (d / 1000).toFixed(1) + 's';
+    if (!sh.isConnected) return;
+  }
+  pb.style.width = '100%';
+  const secs = ((performance.now() - t0) / 1000).toFixed(1);
+  const g = body.querySelector('.gen');
+  g.insertAdjacentHTML('beforeend', `<p class="note">${engine} · ${OUTFITS[outfit]} · ${secs}s · simulated in this demo</p>
+    <button type="button" class="go" id="post">Post to feed</button>
+    <button type="button" class="ghost" id="again">Try another</button>`);
+  g.querySelector('#post').onclick = () => {
+    posts.unshift({ kind: 'moment', img: scene.img, status: text, engine, n: sceneNo++, secs, t: Date.now(), likes: 0, comments: 0, liked: false, fresh: true });
+    sh.remove(); tab = 'feed'; render(); toast('Posted. Your friends can see it now.');
+  };
+  g.querySelector('#again').onclick = () => { sh.remove(); openCreate(); };
+}
+
+/* ---------- wiring ---------- */
+$('#view').addEventListener('click', e => {
+  const post = e.target.closest('.post'); if (!post) return;
+  const i = +post.dataset.i;
+  if (e.target.closest('.acts [data-like]')) like(i);
+  else if (e.target.closest('[data-cmt]')) toast('Comments are coming soon');
+  else if (e.target.closest('[data-share]')) toast('Share link copied');
+});
+$('#view').addEventListener('dblclick', e => { const m = e.target.closest('.media[data-like]'); if (m) like(+m.closest('.post').dataset.i, true); });
+document.querySelector('.engine').onclick = e => {
+  const b = e.target.closest('[data-e]'); if (!b) return; engine = b.dataset.e;
+  document.querySelectorAll('.engine button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  toast(`Engine: ${engine}`);
+};
+document.querySelector('.tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; render(); } };
+$('#plus').onclick = openCreate;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('.sheet')?.remove(); });
+
+/* ---------- boot: keep only scenes whose image exists, then seed the feed ---------- */
+(async () => {
+  const ok = await Promise.all(SCENES.map(s => exists(s.img)));
+  available = SCENES.filter((_, i) => ok[i]);
+  const H = 3600e3;
+  available.slice(0, 4).forEach((s, i) => posts.push({ kind: 'moment', img: s.img, status: s.status, engine: i % 2 ? 'Midjourney v7' : 'Nano Banana', n: sceneNo - 1 - i, t: Date.now() - (i + 1) * 5 * H, likes: 48 + i * 17, comments: 6 + i * 3, liked: false, secs: (5.8 + i * 0.7).toFixed(1) }));
+  posts.push({ kind: 'identity', status: 'New identity unlocked ✨ Same me, any moment.', engine: 'Nano Banana', n: 1, t: Date.now() - 52 * H, likes: 213, comments: 41, liked: false });
+  render();
+})();
+</script>
+</body>
+</html>
