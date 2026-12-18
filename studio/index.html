@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ImaginePPL · AI Identity Studio</title>
+<meta name="description" content="ImaginePPL AI Identity Engine: upload a photo, lock your identity, and generate photorealistic live moments with Nano Banana.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#0E0D0B; --bg2:#15130F; --panel:#1B1915; --panel2:#221F1A; --line:#332E26; --line2:#47402F;
+  --ink:#F3EEE5; --ink2:#AFA693; --ink3:#7E7666;
+  --gold:#E2BE79; --gold2:#B98A3E; --gold-ink:#1C1406;
+  --ok:#7BD389; --err:#FF8A7A;
+  --grad:linear-gradient(180deg,#EDCF8E,#C99A4C);
+  --f:"Rubik","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 50% -200px,#2A2418 0%,transparent 70%),var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.5;min-height:100vh;
+  padding:0 max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+header{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 0 0}
+.brandrow{display:flex;align-items:center;gap:12px;width:100%;justify-content:center;position:relative}
+.logo{font-family:"Inter",var(--f);font-weight:700;font-size:28px;letter-spacing:-.02em;text-decoration:none;color:var(--ink);direction:ltr}
+.logo b{color:var(--gold);font-weight:700}
+.badge-eng{border:1px solid var(--gold2);color:var(--gold);border-radius:6px;padding:3px 9px;font:600 11px/1.2 "Inter",sans-serif;letter-spacing:.08em;background:rgba(226,190,121,.08);direction:ltr}
+.tools{position:absolute;inset-inline-start:0;display:flex;gap:6px}
+.tools a,.tools button{background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--ink2);text-decoration:none}
+.tools a:hover,.tools button:hover{border-color:var(--line2);color:var(--ink)}
+@media (max-width:720px){.brandrow{flex-wrap:wrap}.tools{position:static;order:3}}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);width:100%;justify-content:center;overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;color:var(--ink3);font-size:14px;white-space:nowrap}
+nav.tabs button[aria-current="page"]{color:var(--gold);border-bottom-color:var(--gold)}
+nav.tabs button:disabled{cursor:not-allowed}
+nav.tabs button small{font-size:10px;border:1px solid var(--line2);border-radius:4px;padding:0 4px;margin-inline-start:6px;color:var(--ink3)}
+
+/* engine bar */
+.engine{margin:18px 0 0;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+.engine summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;font-size:14px;color:var(--ink2)}
+.engine summary::-webkit-details-marker{display:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ink3);flex:none}
+.dot.on{background:var(--ok);box-shadow:0 0 0 3px rgba(123,211,137,.18)}
+.engine summary .chev{margin-inline-start:auto;transition:transform .2s}
+.engine[open] summary .chev{transform:rotate(180deg)}
+.engine .body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;padding:4px 14px 14px;align-items:end}
+@media (max-width:720px){.engine .body{grid-template-columns:1fr}}
+.engine label{display:grid;gap:4px;font-size:13px;color:var(--ink2)}
+.engine input[type=password],.engine input[type=text],.engine select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px;direction:ltr;text-align:left;width:100%}
+.engine .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.engine .note{grid-column:1/-1;font-size:12.5px;color:var(--ink3);margin:0}
+.engine .note a{color:var(--gold)}
+
+/* panels */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px;align-items:start}
+@media (max-width:1020px){.grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px -24px rgba(0,0,0,.7)}
+.panel h2{margin:0;font-size:17px;font-weight:600}
+.panel h2 .n{color:var(--gold);font-family:"Inter",sans-serif;margin-inline-end:4px}
+.label{font-size:13.5px;color:var(--ink2);margin:0}
+
+.shot{position:relative;margin:0;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#0B0A08;border:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink3);font-size:14px}
+.shot .empty svg{display:block;margin:0 auto 10px;opacity:.6}
+.shot figcaption{position:absolute;inset-inline:10px;bottom:10px;display:flex;justify-content:flex-start}
+.chipcap{display:inline-flex;gap:6px;align-items:center;background:rgba(14,13,11,.78);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:4px 10px 4px 8px;font-size:12px;color:var(--ink)}
+.chipcap i{width:14px;height:14px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;font-size:9px;font-weight:700;color:#10200F;background:var(--ok)}
+.chipcap i.g{background:var(--gold);color:var(--gold-ink)}
+.chipcap.warn i{background:#E9A23B}
+.shot.busy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(226,190,121,.16) 50%,transparent 70%);background-size:250% 100%;animation:sweep 1.4s linear infinite}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.shot.busy::after{animation:none;background:rgba(226,190,121,.08)}}
+.drop{cursor:pointer}
+.drop.over{border-color:var(--gold)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;font-size:13.5px;color:var(--ink2)}
+.chips button:hover{color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--grad);color:var(--gold-ink);border-color:transparent;font-weight:600}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid var(--line2);border-radius:10px;padding:12px 16px;min-height:46px;background:var(--panel2);font-weight:600;font-size:15px}
+.btn:hover:not(:disabled){border-color:var(--gold2)}
+.btn.gold{background:var(--grad);border-color:transparent;color:var(--gold-ink);box-shadow:0 8px 24px -10px rgba(226,190,121,.55)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn .t{font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-size:13px;opacity:.75;direction:ltr}
+.btnrow{display:flex;gap:8px}
+.btnrow .btn{flex:1}
+.btn.sm{min-height:38px;padding:8px 12px;font-size:13.5px;font-weight:500}
+
+textarea{width:100%;min-height:96px;resize:vertical;background:#100F0C;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px;line-height:1.55}
+textarea:focus{border-color:var(--gold2);outline:none}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink2)}
+.consent input{margin-top:3px;accent-color:var(--gold)}
+.msg{min-height:1.3em;margin:0;font-size:13px;color:var(--ink2)}
+.msg.err{color:var(--err)}
+.msg.ok{color:var(--ok)}
+hr{border:0;border-top:1px solid var(--line);margin:2px 0}
+.ideas{display:flex;flex-wrap:wrap;gap:6px}
+.ideas button{background:none;border:1px dashed var(--line2);border-radius:999px;padding:4px 10px;font-size:12.5px;color:var(--ink3)}
+.ideas button:hover{color:var(--ink);border-color:var(--gold2)}
+
+.reel{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.reel button{flex:0 0 64px;height:85px;border-radius:8px;overflow:hidden;padding:0;border:1px solid var(--line);background:#000}
+.reel button[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.reel img{width:100%;height:100%;object-fit:cover;display:block}
+
+.metrics{display:flex;gap:14px;flex-wrap:wrap;font-family:"Inter",sans-serif;font-size:11.5px;color:var(--ink3);direction:ltr;justify-content:flex-end}
+.metrics b{color:var(--ink2);font-weight:600}
+
+footer{margin-top:28px;text-align:center;color:var(--ink3);font-size:12.5px}
+footer a{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brandrow">
+    <a class="logo" href="../" aria-label="ImaginePPL">imagine<b>PPL</b></a>
+    <span class="badge-eng">AI IDENTITY ENGINE</span>
+    <div class="tools">
+      <button id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <a href="../prototype/" data-i18n="proto3d">אב־טיפוס 3D</a>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <button aria-current="page" data-i18n="tab1">סטודיו זהות (Identity)</button>
+    <button disabled><span data-i18n="tab2">העולם שלי (My World)</span><small data-i18n="soon">בקרוב</small></button>
+    <button disabled><span data-i18n="tab3">סטטוסים וסצנות (Live Moments)</span><small data-i18n="soon">בקרוב</small></button>
+    <button disabled><span data-i18n="tab4">שוק כוכבי רשת (Marketplace)</span><small data-i18n="soon">בקרוב</small></button>
+  </nav>
+</header>
+
+<details class="engine" id="engine">
+  <summary><span class="dot" id="engDot"></span><span id="engState"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="body">
+    <label><span data-i18n="keyLbl">מפתח Gemini API</span>
+      <input type="password" id="apiKey" autocomplete="off" spellcheck="false" placeholder="AIza…">
+    </label>
+    <label><span data-i18n="modelLbl">מודל</span>
+      <select id="model">
+        <option value="gemini-2.5-flash-image">Nano Banana · gemini-2.5-flash-image</option>
+        <option value="gemini-3-pro-image-preview">Nano Banana Pro · gemini-3-pro-image-preview</option>
+      </select>
+    </label>
+    <div class="row">
+      <label class="consent" style="margin:0"><input type="checkbox" id="remember"><span data-i18n="remember">זכור במכשיר הזה</span></label>
+      <button class="btn sm" type="button" id="forget" style="width:auto" data-i18n="forget">שכח מפתח</button>
+    </div>
+    <p class="note" data-i18n-html="keyNote">המפתח נשמר רק בדפדפן שלך ונשלח ישירות ל־Google. בלי מפתח הדמו רץ במצב תצוגה מקדימה מקומית. מפתח חינמי: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</p>
+  </div>
+</details>
+
+<main class="grid">
+  <!-- 1. Source photo -->
+  <section class="panel" aria-labelledby="h1">
+    <h2 id="h1"><span class="n">1.</span><span data-i18n="p1">העלאת תמונת מקור · אימון זהות</span></h2>
+    <figure class="shot drop" id="srcShot" tabindex="0" role="button" aria-describedby="srcHint">
+      <div class="empty" id="srcEmpty">
+        <div><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span id="srcHint" data-i18n="drop">לחצו או גררו לכאן תמונה ברורה של הפנים</span></div>
+      </div>
+      <img id="srcImg" alt="" hidden>
+      <figcaption id="srcCap" hidden></figcaption>
+    </figure>
+    <input type="file" id="file" accept="image/*" class="sr" tabindex="-1">
+    <label class="consent"><input type="checkbox" id="consent"><span data-i18n="consent">זו תמונה שלי, או שיש לי הסכמה של האדם שבה.</span></label>
+    <p class="label" data-i18n="styleLbl">סגנון העולם:</p>
+    <div class="chips" id="styles" role="group">
+      <button type="button" data-v="real" aria-pressed="true" data-i18n="sReal">ריאליסטי</button>
+      <button type="button" data-v="cartoon">3D Cartoon</button>
+      <button type="button" data-v="comics" data-i18n="sComics">קומיקס</button>
+      <button type="button" data-v="anime" data-i18n="sAnime">אנימה</button>
+    </div>
+    <button class="btn" type="button" id="mkIdentity"><span data-i18n="mkId">צור דמות ייחודית</span><span class="t" id="tId"></span></button>
+    <p class="msg" id="msg1" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 2. Identity base -->
+  <section class="panel" aria-labelledby="h2">
+    <h2 id="h2"><span class="n">2.</span><span data-i18n="p2">דמות ה־AI החיה שלך (Identity Base)</span></h2>
+    <figure class="shot" id="idShot">
+      <div class="empty" id="idEmpty"><div data-i18n="idEmpty">כאן תופיע דמות הבסיס שלך: אותן פנים, תאורת סטודיו, רקע נקי.</div></div>
+      <img id="idImg" alt="" hidden>
+      <figcaption id="idCap" hidden></figcaption>
+    </figure>
+    <label class="label" for="handle" data-i18n="handleLbl">שם משתמש:</label>
+    <input id="handle" value="@koral" maxlength="24" dir="ltr" style="background:#100F0C;border:1px solid var(--line);border-radius:8px;padding:8px 10px">
+    <p class="label" data-i18n="wardLbl">מלתחה ולבוש (Wardrobe):</p>
+    <div class="chips" id="wardrobe" role="group">
+      <button type="button" data-v="leather" aria-pressed="true" data-i18n="wLeather">ז׳קט עור שחור</button>
+      <button type="button" data-v="evening" data-i18n="wEvening">בגדי ערב אלגנטיים</button>
+      <button type="button" data-v="casual" data-i18n="wCasual">סווטשירט קז׳ואל</button>
+      <button type="button" data-v="sport" data-i18n="wSport">בגדי ספורט</button>
+    </div>
+    <p class="msg" id="msg2" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 3. Live moment -->
+  <section class="panel" aria-labelledby="h3">
+    <h2 id="h3"><span class="n">3.</span><span data-i18n="p3">העולם הזמני · יצירת רגע חי</span></h2>
+    <label class="label" for="status" data-i18n="statusLbl">מה הדמות עושה עכשיו? (סטטוס ומיקום)</label>
+    <textarea id="status" dir="auto" maxlength="400" data-i18n-ph="statusPh" placeholder="ממהרת לפגישה בבית קפה שוקק בתל אביב, לבושה בז׳קט עור שחור, מחזיקה כוס קפה ביד ומחייכת לשמש"></textarea>
+    <div class="ideas" id="ideas"></div>
+    <div class="btnrow">
+      <button class="btn gold" type="button" id="mkMoment"><span data-i18n="mkMoment">✨ צור רגע חי עם Nano Banana</span><span class="t" id="tMo"></span></button>
+      <button class="btn sm" type="button" id="cancel" hidden style="flex:0 0 auto;width:auto" data-i18n="cancel">ביטול</button>
+    </div>
+    <hr>
+    <figure class="shot" id="moShot">
+      <div class="empty" id="moEmpty"><div data-i18n="moEmpty">הרגע החי יופיע כאן.</div></div>
+      <img id="moImg" alt="" hidden>
+      <figcaption id="moCap" hidden></figcaption>
+    </figure>
+    <div class="reel" id="reel" aria-label="Moments"></div>
+    <div class="btnrow"><a class="btn sm" id="dl" hidden download="imagineppl-moment.png" data-i18n="download">הורדה</a></div>
+    <div class="metrics" id="metrics"></div>
+    <p class="msg" id="msg3" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer><span data-i18n="foot">דמו של ImaginePPL. התמונות נוצרות על ידי Gemini ואינן נשמרות אצלנו.</span> · <a href="../privacy.html">Privacy</a></footer>
+</div>
+
+<script>
+'use strict';
+/* ---------- i18n ---------- */
+const T = {
+  he: {
+    proto3d:'אב־טיפוס 3D', tab1:'סטודיו זהות (Identity)', tab2:'העולם שלי (My World)', tab3:'סטטוסים וסצנות (Live Moments)', tab4:'שוק כוכבי רשת (Marketplace)', soon:'בקרוב',
+    keyLbl:'מפתח Gemini API', modelLbl:'מודל', remember:'זכור במכשיר הזה', forget:'שכח מפתח',
+    keyNote:'המפתח נשמר רק בדפדפן שלך ונשלח ישירות ל־Google. בלי מפתח הדמו רץ במצב תצוגה מקדימה מקומית. מפתח חינמי: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.',
+    engOn:'מחובר ל־Nano Banana', engOff:'מצב תצוגה מקדימה מקומית · לחצו כדי לחבר את Nano Banana',
+    p1:'העלאת תמונת מקור · אימון זהות', drop:'לחצו או גררו לכאן תמונה ברורה של הפנים', consent:'זו תמונה שלי, או שיש לי הסכמה של האדם שבה.',
+    styleLbl:'סגנון העולם:', sReal:'ריאליסטי', sComics:'קומיקס', sAnime:'אנימה', mkId:'צור דמות ייחודית',
+    p2:'דמות ה־AI החיה שלך (Identity Base)', idEmpty:'כאן תופיע דמות הבסיס שלך: אותן פנים, תאורת סטודיו, רקע נקי.', handleLbl:'שם משתמש:',
+    wardLbl:'מלתחה ולבוש (Wardrobe):', wLeather:'ז׳קט עור שחור', wEvening:'בגדי ערב אלגנטיים', wCasual:'סווטשירט קז׳ואל', wSport:'בגדי ספורט',
+    p3:'העולם הזמני · יצירת רגע חי', statusLbl:'מה הדמות עושה עכשיו? (סטטוס ומיקום)',
+    statusPh:'ממהרת לפגישה בבית קפה שוקק בתל אביב, לבושה בז׳קט עור שחור, מחזיקה כוס קפה ביד ומחייכת לשמש',
+    mkMoment:'✨ צור רגע חי עם Nano Banana', cancel:'ביטול', moEmpty:'הרגע החי יופיע כאן.', download:'הורדה',
+    foot:'דמו של ImaginePPL. התמונות נוצרות על ידי Gemini ואינן נשמרות אצלנו.',
+    srcOk:(w,h,kb)=>`תמונת מקור נקלטה · ${w}×${h} · ${kb}KB`, idOk:h=>`זהות קבועה: ${h}`, idPrev:'תצוגה מקדימה מקומית',
+    moOk:n=>`נוצר · סצנה #${n}`, moPrev:n=>`תצוגה מקדימה · סצנה #${n}`,
+    needPhoto:'קודם מעלים תמונת מקור.', needConsent:'צריך לאשר שיש הסכמה לשימוש בתמונה.', needId:'קודם יוצרים דמות בסיס (שלב 1).', needStatus:'כתבו מה הדמות עושה.',
+    working:'Nano Banana עובד…', previewNote:'זו תצוגה מקדימה מקומית. חברו מפתח כדי לקבל תמונה אמיתית.', done:'מוכן.', cached:'מהמטמון, בלי קריאה חוזרת.',
+    badFile:'לא הצלחתי לקרוא את הקובץ. נסו JPG או PNG.', canceled:'בוטל.', noImage:'המודל לא החזיר תמונה', blocked:'הבקשה נחסמה על ידי מסנני הבטיחות. נסו ניסוח אחר.',
+    ideas:['שותה קפה בשוק הכרמל בבוקר','רצה לאורך חוף תל אביב בשקיעה','חוגגת יום הולדת עם חברים במסעדה','עובדת על הלפטופ בחלל עבודה משותף','מטיילת בסמטאות של יפו העתיקה'],
+  },
+  en: {
+    proto3d:'3D prototype', tab1:'Identity Studio', tab2:'My World', tab3:'Live Moments', tab4:'Marketplace', soon:'soon',
+    keyLbl:'Gemini API key', modelLbl:'Model', remember:'Remember on this device', forget:'Forget key',
+    keyNote:'Your key stays in this browser and goes straight to Google. Without a key the demo runs a local preview. Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.',
+    engOn:'Connected to Nano Banana', engOff:'Local preview mode · click to connect Nano Banana',
+    p1:'Upload a source photo · train identity', drop:'Click or drop a clear photo of the face here', consent:'This is my photo, or I have the consent of the person in it.',
+    styleLbl:'World style:', sReal:'Realistic', sComics:'Comics', sAnime:'Anime', mkId:'Create my identity',
+    p2:'Your living AI character (Identity Base)', idEmpty:'Your base identity appears here: same face, studio light, clean background.', handleLbl:'Handle:',
+    wardLbl:'Wardrobe:', wLeather:'Black leather jacket', wEvening:'Elegant evening wear', wCasual:'Casual sweatshirt', wSport:'Sportswear',
+    p3:'The live world · create a moment', statusLbl:'What is your character doing right now? (status and place)',
+    statusPh:'Rushing to a meeting at a busy café in Tel Aviv, black leather jacket, coffee cup in hand, smiling into the sun',
+    mkMoment:'✨ Create a live moment with Nano Banana', cancel:'Cancel', moEmpty:'Your live moment appears here.', download:'Download',
+    foot:'ImaginePPL demo. Images are generated by Gemini and are not stored by us.',
+    srcOk:(w,h,kb)=>`Source photo loaded · ${w}×${h} · ${kb}KB`, idOk:h=>`Identity locked: ${h}`, idPrev:'Local preview',
+    moOk:n=>`Generated · scene #${n}`, moPrev:n=>`Preview · scene #${n}`,
+    needPhoto:'Upload a source photo first.', needConsent:'Please confirm you have consent to use this photo.', needId:'Create the base identity first (step 1).', needStatus:'Write what the character is doing.',
+    working:'Nano Banana is working…', previewNote:'This is a local preview. Connect a key to get a real image.', done:'Done.', cached:'From cache, no new call.',
+    badFile:"Couldn't read that file. Try a JPG or PNG.", canceled:'Canceled.', noImage:'The model returned no image', blocked:'The request was blocked by safety filters. Try different wording.',
+    ideas:['Coffee at the Carmel Market in the morning','Running along the Tel Aviv beach at sunset','Birthday dinner with friends','Working on a laptop in a coworking space','Walking the old alleys of Jaffa'],
+  }
+};
+let LANG = localStorage.getItem('ippl.lang') || 'he';
+const t = k => T[LANG][k];
+const $ = id => document.getElementById(id);
+
+/* ---------- state ---------- */
+const S = { src: null, style: 'real', outfit: 'leather', identity: null, moments: [], cur: -1, next: 412, ctl: null };
+const cache = new Map();             // sha256(model|prompt|imageIds) -> image; avoids paying twice for the same request
+const MAX_SIDE = 1024;               // downscale before upload: fewer input tokens, faster round trip
+
+/* ---------- prompts ---------- */
+const STYLE = {
+  real:   'a photorealistic photograph: natural skin texture with pores, true-to-life color, shot on a full-frame camera with a 50mm lens, natural light, shallow depth of field, no beauty retouching, no plastic look',
+  cartoon:'a high-end 3D animated feature film still, soft global illumination, appealing stylized proportions that still clearly resemble the person',
+  comics: 'a comic book panel with bold ink lines and halftone shading, clearly resembling the person',
+  anime:  'a detailed modern anime illustration, clearly resembling the person',
+};
+const OUTFIT = {
+  leather:'a black leather jacket over a plain white t-shirt',
+  evening:'elegant evening wear',
+  casual: 'a relaxed casual sweatshirt',
+  sport:  'modern athletic sportswear',
+};
+const IDENTITY_PROMPT = style =>
+`Use the attached photo as the only identity reference. Create an identity reference portrait of the SAME person as ${STYLE[style]}.
+Preserve exactly: face shape, eyes, eyebrows, nose, lips, skin tone, freckles or marks, hairline, hair color, hair length and texture, and apparent age. Do not beautify, slim, or change ethnicity.
+Framing: head and upper torso, facing the camera, relaxed genuine smile, vertical 3:4.
+Clothing: a simple beige blazer over a white t-shirt.
+Background: a softly blurred bright modern interior with window light.
+No text, no watermark, no borders.`;
+const MOMENT_PROMPT = (style, outfit, status) =>
+`Image 1 is the identity reference of a person. Image 2 is the original photo of the same person.
+Create a new image of exactly this person as ${STYLE[style]}.
+Keep the identity identical to the references: same face, hair, skin tone and age.
+Scene (may be written in Hebrew; interpret it faithfully): "${status}"
+Outfit: ${outfit}, unless the scene clearly asks for other clothing.
+A candid, believable moment, as if a friend took the photo. Lighting and background must match the place and time of day. The person is the clear subject, vertical 3:4.
+No text, no captions, no watermark.`;
+
+/* ---------- utils ---------- */
+const b64ToUrl = (b64, mime) => `data:${mime};base64,${b64}`;
+async function sha256(s) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function blobToB64(blob) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+}
+function loadImg(url) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); }
+async function normalizePhoto(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const k = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(bmp, 0, 0, w, h); bmp.close?.();
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9));
+  const b64 = await blobToB64(blob);
+  return { b64, mime: 'image/jpeg', url: b64ToUrl(b64, 'image/jpeg'), w, h, kb: Math.round(blob.size / 1024), id: await sha256(b64) };
+}
+function msg(n, text, cls) { const m = $('msg' + n); m.textContent = text || ''; m.className = 'msg ' + (cls || ''); }
+function timer(el) {
+  const t0 = performance.now();
+  const iv = setInterval(() => el.textContent = ((performance.now() - t0) / 1000).toFixed(1) + 's', 100);
+  return () => { clearInterval(iv); const s = (performance.now() - t0) / 1000; el.textContent = s.toFixed(1) + 's'; return s; };
+}
+
+/* ---------- engine (Nano Banana via Gemini API) ---------- */
+const keyStore = () => (localStorage.getItem('ippl.key') ? localStorage : sessionStorage);
+function getKey() { return $('apiKey').value.trim(); }
+function saveKey() {
+  const k = getKey();
+  localStorage.removeItem('ippl.key'); sessionStorage.removeItem('ippl.key');
+  if (k) ($('remember').checked ? localStorage : sessionStorage).setItem('ippl.key', k);
+  localStorage.setItem('ippl.model', $('model').value);
+  renderEngine();
+}
+function renderEngine() {
+  const on = !!getKey();
+  $('engDot').classList.toggle('on', on);
+  $('engState').textContent = on ? `${t('engOn')} · ${$('model').value}` : t('engOff');
+}
+
+async function nanoBanana(prompt, images, signal) {
+  const model = $('model').value;
+  const ck = await sha256([model, prompt, ...images.map(i => i.id)].join('|'));
+  if (cache.has(ck)) return { ...cache.get(ck), cached: true, ms: 0 };
+  const body = {
+    contents: [{ role: 'user', parts: [...images.map(i => ({ inline_data: { mime_type: i.mime, data: i.b64 } })), { text: prompt }] }],
+    generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '3:4' } },
+  };
+  const t0 = performance.now();
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST', signal, headers: { 'content-type': 'application/json', 'x-goog-api-key': getKey() }, body: JSON.stringify(body),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error?.message || `HTTP ${r.status}`);
+  const cand = j.candidates?.[0];
+  const part = cand?.content?.parts?.find(p => p.inlineData || p.inline_data);
+  if (!part) {
+    const reason = cand?.finishReason || j.promptFeedback?.blockReason;
+    if (/SAFETY|PROHIBITED|BLOCK|IMAGE_OTHER/i.test(reason || '')) throw new Error(t('blocked'));
+    const txt = cand?.content?.parts?.find(p => p.text)?.text;
+    throw new Error(`${t('noImage')}${reason ? ' (' + reason + ')' : ''}${txt ? ': ' + txt.slice(0, 160) : ''}`);
+  }
+  const d = part.inlineData || part.inline_data;
+  const mime = d.mimeType || d.mime_type || 'image/png';
+  const out = { b64: d.data, mime, url: b64ToUrl(d.data, mime), id: await sha256(d.data),
+    ms: Math.round(performance.now() - t0), tokens: j.usageMetadata?.totalTokenCount, model };
+  cache.set(ck, out);
+  return out;
+}
+
+/* ---------- local preview (no key): honest, labeled, no fake "AI" ---------- */
+const SCENE_TINT = [
+  [/קפה|café|cafe|coffee|בוקר|morning|שמש|sun/i, ['rgba(255,170,90,.28)', 'rgba(255,220,160,.10)']],
+  [/ים|חוף|beach|sea|sunset|שקיעה/i, ['rgba(255,120,80,.25)', 'rgba(60,160,200,.18)']],
+  [/לילה|night|בר|bar|pub|מסיבה|party/i, ['rgba(90,60,200,.32)', 'rgba(255,80,160,.14)']],
+  [/ספורט|ריצה|רצה|run|gym|sport/i, ['rgba(80,200,140,.20)', 'rgba(255,255,255,.06)']],
+];
+async function preview(srcUrl, status) {
+  const img = await loadImg(srcUrl);
+  const W = 768, H = 1024, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const s = Math.max(W / img.width, H / img.height), dw = img.width * s, dh = img.height * s;
+  g.filter = 'contrast(1.06) saturate(1.08) brightness(1.03)';
+  g.drawImage(img, (W - dw) / 2, Math.min(0, (H - dh) * 0.3), dw, dh);
+  g.filter = 'none';
+  const tint = (SCENE_TINT.find(([re]) => re.test(status || '')) || [0, ['rgba(226,190,121,.16)', 'rgba(0,0,0,0)']])[1];
+  const lg = g.createLinearGradient(0, 0, W, H); lg.addColorStop(0, tint[0]); lg.addColorStop(1, tint[1]);
+  g.globalCompositeOperation = 'soft-light'; g.fillStyle = lg; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'source-over';
+  const rg = g.createRadialGradient(W / 2, H * .42, H * .25, W / 2, H / 2, H * .75);
+  rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,.45)');
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  const url = c.toDataURL('image/jpeg', .9), b64 = url.split(',')[1];
+  return { b64, mime: 'image/jpeg', url, id: await sha256(b64), preview: true };
+}
+
+/* ---------- rendering ---------- */
+function showShot(prefix, img, capText, warn) {
+  $(prefix + 'Empty').hidden = !!img; $(prefix + 'Img').hidden = !img;
+  if (img) $(prefix + 'Img').src = img.url;
+  const cap = $(prefix + 'Cap'); cap.hidden = !capText;
+  cap.innerHTML = '';
+  if (capText) { const s = document.createElement('span'); s.className = 'chipcap' + (warn ? ' warn' : '');
+    s.innerHTML = `<i class="${prefix === 'src' ? '' : 'g'}">${warn ? '!' : '✓'}</i>`; s.append(capText); cap.append(s); }
+}
+function renderSrc() { if (S.src) showShot('src', S.src, t('srcOk')(S.src.w, S.src.h, S.src.kb)); }
+function renderId() {
+  if (!S.identity) return;
+  showShot('id', S.identity, S.identity.preview ? t('idPrev') : t('idOk')($('handle').value || '@you'), S.identity.preview);
+  $('idImg').alt = 'Identity base';
+}
+function renderMoment() {
+  const m = S.moments[S.cur];
+  if (!m) return;
+  showShot('mo', m, m.preview ? t('moPrev')(m.n) : t('moOk')(m.n), m.preview);
+  $('moImg').alt = m.status;
+  const dl = $('dl'); dl.hidden = false; dl.href = m.url; dl.download = `imagineppl-moment-${m.n}.${m.mime.split('/')[1] || 'png'}`;
+  $('metrics').innerHTML = m.preview ? '' :
+    `<span>model <b>${m.model}</b></span><span>latency <b>${m.cached ? 'cache' : (m.ms / 1000).toFixed(1) + 's'}</b></span>` +
+    (m.tokens ? `<span>tokens <b>${m.tokens}</b></span>` : '');
+  const reel = $('reel'); reel.innerHTML = '';
+  S.moments.forEach((x, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', i === S.cur);
+    b.setAttribute('aria-label', `#${x.n} ${x.status}`);
+    b.innerHTML = `<img alt="" src="${x.url}">`; b.onclick = () => { S.cur = i; renderMoment(); };
+    reel.append(b);
+  });
+}
+function applyLang() {
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-html]').forEach(e => e.innerHTML = t(e.dataset.i18nHtml));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e => e.placeholder = t(e.dataset.i18nPh));
+  $('langBtn').textContent = LANG === 'he' ? 'EN' : 'עב';
+  const ideas = $('ideas'); ideas.innerHTML = '';
+  t('ideas').forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.onclick = () => { $('status').value = x; $('status').focus(); }; ideas.append(b); });
+  [1, 2, 3].forEach(n => msg(n, ''));
+  renderEngine(); renderSrc(); renderId(); renderMoment();
+}
+function chipGroup(id, key) {
+  $(id).addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]'); if (!b) return;
+    $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    S[key] = b.dataset.v;
+  });
+}
+
+/* ---------- actions ---------- */
+async function onFile(file) {
+  if (!file) return;
+  try { S.src = await normalizePhoto(file); renderSrc(); msg(1, ''); }
+  catch { msg(1, t('badFile'), 'err'); }
+}
+function busy(on, shot) {
+  ['mkIdentity', 'mkMoment'].forEach(id => $(id).disabled = on);
+  $('cancel').hidden = !on;
+  $(shot).classList.toggle('busy', on);
+}
+async function run(shot, msgN, timerEl, job) {
+  S.ctl = new AbortController(); busy(true, shot);
+  const stop = timer(timerEl); msg(msgN, getKey() ? t('working') : '');
+  try { const r = await job(S.ctl.signal); stop(); return r; }
+  catch (e) { stop(); timerEl.textContent = ''; msg(msgN, e.name === 'AbortError' ? t('canceled') : e.message, 'err'); return null; }
+  finally { busy(false, shot); S.ctl = null; }
+}
+
+$('mkIdentity').onclick = async () => {
+  if (!S.src) return msg(1, t('needPhoto'), 'err');
+  if (!$('consent').checked) return msg(1, t('needConsent'), 'err');
+  const r = await run('idShot', 1, $('tId'), sig =>
+    getKey() ? nanoBanana(IDENTITY_PROMPT(S.style), [S.src], sig) : preview(S.src.url));
+  if (!r) return;
+  S.identity = r; renderId();
+  msg(1, r.preview ? t('previewNote') : (r.cached ? t('cached') : t('done')), r.preview ? '' : 'ok');
+};
+
+$('mkMoment').onclick = async () => {
+  if (!S.identity) return msg(3, t('needId'), 'err');
+  const status = $('status').value.trim() || $('status').placeholder;
+  const r = await run('moShot', 3, $('tMo'), sig =>
+    getKey() ? nanoBanana(MOMENT_PROMPT(S.style, OUTFIT[S.outfit], status), [S.identity, S.src], sig) : preview(S.identity.url, status));
+  if (!r) return;
+  S.moments.unshift({ ...r, status, n: S.next++ }); S.cur = 0; renderMoment();
+  msg(3, r.preview ? t('previewNote') : (r.cached ? t('cached') : t('done')), r.preview ? '' : 'ok');
+};
+
+$('cancel').onclick = () => S.ctl?.abort();
+const drop = $('srcShot');
+drop.onclick = () => $('file').click();
+drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } };
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); onFile(e.dataTransfer.files[0]); };
+$('file').onchange = e => onFile(e.target.files[0]);
+$('handle').oninput = renderId;
+chipGroup('styles', 'style'); chipGroup('wardrobe', 'outfit');
+$('apiKey').onchange = saveKey; $('model').onchange = saveKey; $('remember').onchange = saveKey;
+$('forget').onclick = () => { $('apiKey').value = ''; saveKey(); };
+$('langBtn').onclick = () => { LANG = LANG === 'he' ? 'en' : 'he'; localStorage.setItem('ippl.lang', LANG); applyLang(); };
+
+/* ---------- boot ---------- */
+$('apiKey').value = keyStore().getItem('ippl.key') || '';
+$('remember').checked = !!localStorage.getItem('ippl.key');
+$('model').value = localStorage.getItem('ippl.model') || 'gemini-2.5-flash-image';
+if (!getKey()) $('engine').open = true;
+applyLang();
+</script>
+</body>
+</html>
