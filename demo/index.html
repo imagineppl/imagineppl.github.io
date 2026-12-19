@@ -159,7 +159,7 @@ textarea:focus{border-color:var(--gold2);outline:none}
   <aside class="side">
     <a class="logo" href="../v2/">imagine<b>PPL</b></a>
     <h1>The feed where <em>you</em> are the photo.</h1>
-    <p>Type what you're doing. Your locked AI identity appears in that moment, in a photo your friends see in their feed.</p>
+    <p>Type what you're doing. Your AI identity appears in that moment, in a photo your friends see in their feed.</p>
     <ol>
       <li>Tap <b>+</b> and pick a status, or write your own.</li>
       <li>Choose an engine and an outfit, then generate.</li>
@@ -191,9 +191,14 @@ textarea:focus{border-color:var(--gold2);outline:none}
 /* ---------- content ----------
    SCENES are the pre-generated results. Add a file to img/ and a row here, and it shows up
    in the suggestions and can be matched from free text. A row whose image is missing is skipped. */
-const ME = { handle: 'maya.levi', name: 'Maya', identity: 'img/identity.jpg', source: 'img/source.jpg' };
+const PEOPLE = {
+  koral:       { name: 'Koral', avatar: 'img/koral-avatar.jpg', source: 'img/koral-source.jpg', identity: 'img/koral-identity.jpg' },
+  'maya.levi': { name: 'Maya',  avatar: 'img/identity.jpg',     source: 'img/source.jpg',       identity: 'img/identity.jpg' },
+};
+const ME = { handle: 'koral', ...PEOPLE.koral };   // identity is cleared at boot if its image isn't there yet
+let idLocked = false;
 const SCENES = [
-  { id: 'cafe',     img: 'img/cafe.jpg',     status: 'Rushing to a meeting at a busy café in Tel Aviv, coffee in hand, smiling into the sun', chip: '☕ Café in Tel Aviv', keys: /caf|coffee|קפה|meeting|פגישה/i, outfit: 'leather' },
+  { id: 'cafe',     img: 'img/cafe.jpg',     status: 'Rushing to a meeting at a busy café in Tel Aviv, coffee in hand, smiling into the sun', chip: '☕ Café in Tel Aviv', keys: /caf|coffee|קפה|meeting|פגישה/i, outfit: 'leather', by: 'maya.levi' },
   { id: 'carmel',   img: 'img/carmel.jpg',   status: 'Morning coffee at the Carmel Market', chip: '🍊 Carmel Market', keys: /market|carmel|שוק/i },
   { id: 'beach',    img: 'img/beach.jpg',    status: 'Running along the Tel Aviv beach at sunset', chip: '🌅 Beach run', keys: /beach|run|sunset|ים|חוף|ריצה/i, outfit: 'sport' },
   { id: 'rooftop',  img: 'img/rooftop.jpg',  status: 'Birthday dinner with the crew on a rooftop', chip: '🎂 Rooftop birthday', keys: /birthday|rooftop|dinner|party|יום הולדת|גג/i, outfit: 'evening' },
@@ -205,7 +210,7 @@ const SCENES = [
   { id: 'gadi',     img: 'img/gadi.jpg',     status: 'Talking business over coffee with @gadi', chip: '🤝 Coffee with Gadi', keys: /gadi|גדי|business|עסקים/i, outfit: 'casual', with: 'gadi' },
 ];
 const FRIENDS = [
-  { h: 'gadi', c: '#7A5CFF' }, { h: 'noa.s', c: '#E0607E' }, { h: 'tom.k', c: '#2BA889' }, { h: 'shira', c: '#D98A2B' }, { h: 'eden.r', c: '#4E8DE0' },
+  { h: 'maya.levi' }, { h: 'gadi', c: '#7A5CFF' }, { h: 'noa.s', c: '#E0607E' }, { h: 'tom.k', c: '#2BA889' }, { h: 'shira', c: '#D98A2B' }, { h: 'eden.r', c: '#4E8DE0' },
 ];
 const OUTFITS = { leather: 'Leather jacket', evening: 'Evening wear', casual: 'Casual', sport: 'Sportswear' };
 
@@ -221,8 +226,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const exists = src => new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = src; });
 const ago = t => { const s = (Date.now() - t) / 1000; return s < 60 ? 'now' : s < 3600 ? Math.floor(s / 60) + 'm' : s < 86400 ? Math.floor(s / 3600) + 'h' : Math.floor(s / 86400) + 'd'; };
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; $('#app').append(d); setTimeout(() => d.remove(), 2200); }
-const avatar = (h, c) => h === ME.handle ? `<span class="av"><img src="${ME.identity}" alt=""></span>`
-  : `<span class="av" style="background:${c}">${h[0].toUpperCase()}</span>`;
+const avatar = (h, c) => PEOPLE[h] ? `<span class="av"><img src="${PEOPLE[h].avatar}" alt=""></span>`
+  : `<span class="av" style="background:${c || '#555'}">${h[0].toUpperCase()}</span>`;
+const mine = () => available.filter(s => (s.by || ME.handle) === ME.handle);
 const ICON = {
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 5.6 5 5 0 0 1 21.2 11C19 15.6 12 20 12 20z"/></svg>',
   chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>',
@@ -231,11 +237,17 @@ const ICON = {
 
 /* ---------- feed ---------- */
 function postHTML(p, i) {
+  const by = p.by || ME.handle, who = PEOPLE[by];
   const media = p.kind === 'identity'
-    ? `<div class="duo"><figure><img src="${ME.source}" alt="Maya's source photo"><figcaption>Source photo</figcaption></figure><figure><img src="${ME.identity}" alt="Maya's AI identity"><figcaption>AI identity</figcaption></figure></div>`
+    ? `<div class="duo"><figure><img src="${who.source}" alt="${who.name}'s source photo"><figcaption>Source photo</figcaption></figure><figure><img src="${who.identity}" alt="${who.name}'s AI identity"><figcaption>AI identity</figcaption></figure></div>`
+    : p.kind === 'joined'
+    ? `<img src="${who.source}" alt="${who.name}'s source photo" style="object-position:50% 30%">`
     : `<img src="${p.img}" alt="${esc(p.status)}" loading="lazy">`;
+  const tag = p.kind === 'joined' ? 'NEW HERE' : 'AI MOMENT';
+  const meta = p.kind === 'joined' ? `<i>Source photo</i>·<span>identity in training</span>`
+    : `<i>${p.engine}</i>·<span>identity @${by} locked</span>·<span>scene #${p.n}</span>${p.secs ? `·<span>${p.secs}s</span>` : ''}`;
   return `<article class="post${p.fresh ? ' new' : ''}" data-i="${i}">
-    <div class="ph">${avatar(ME.handle)}<div class="who"><b>${ME.handle}${p.with ? ` <span style="font-weight:400;color:var(--ink3)">with</span> ${esc(p.with)}` : ''}</b><span>${p.place || 'Tel Aviv'} · ${ago(p.t)}</span></div><span class="aitag">AI MOMENT</span></div>
+    <div class="ph">${avatar(by)}<div class="who"><b>${by}${p.with ? ` <span style="font-weight:400;color:var(--ink3)">with</span> ${esc(p.with)}` : ''}</b><span>${p.place || 'Tel Aviv'} · ${ago(p.t)}</span></div><span class="aitag">${tag}</span></div>
     <div class="media" data-like>${media}<div class="heart">♥</div></div>
     <div class="acts">
       <button type="button" data-like class="${p.liked ? 'liked' : ''}" aria-pressed="${p.liked}" aria-label="Like">${ICON.heart}<span>${p.likes}</span></button>
@@ -243,14 +255,14 @@ function postHTML(p, i) {
       <span class="sp"></span>
       <button type="button" data-share aria-label="Share">${ICON.send}</button>
     </div>
-    <p class="cap"><b>${ME.handle}</b>${esc(p.status)}</p>
-    <div class="meta"><i>${p.engine}</i>·<span>identity @${ME.handle} locked</span>·<span>scene #${p.n}</span>${p.secs ? `·<span>${p.secs}s</span>` : ''}</div>
+    <p class="cap"><b>${by}</b>${esc(p.status)}</p>
+    <div class="meta">${meta}</div>
   </article>`;
 }
 function renderFeed() {
   const st = `<div class="stories">
-    <div class="story"><div class="ring"><span class="av"><img src="${ME.identity}" alt=""></span></div>Your story</div>
-    ${FRIENDS.map((f, i) => `<div class="story"><div class="ring${i > 2 ? ' seen' : ''}"><span class="av" style="background:${f.c}">${f.h[0].toUpperCase()}</span></div>${f.h}</div>`).join('')}
+    <div class="story"><div class="ring">${avatar(ME.handle)}</div>Your story</div>
+    ${FRIENDS.map((f, i) => `<div class="story"><div class="ring${i > 2 ? ' seen' : ''}">${avatar(f.h, f.c)}</div>${f.h}</div>`).join('')}
   </div>`;
   $('#view').innerHTML = st + posts.map(postHTML).join('');
   posts.forEach(p => p.fresh = false);
@@ -266,14 +278,16 @@ function pop(i) { const h = $(`.post[data-i="${i}"] .heart`); h.classList.remove
 
 /* ---------- profile ---------- */
 function renderProfile() {
-  const moments = posts.filter(p => p.kind !== 'identity');
+  const moments = posts.filter(p => p.kind === 'moment' && (p.by || ME.handle) === ME.handle);
   $('#view').innerHTML = `<div class="prof">
-    <div class="prof-top"><span class="av"><img src="${ME.identity}" alt=""></span><div><h2>${ME.name}</h2><p>@${ME.handle} · Tel Aviv</p><p>Identity locked · Realistic style</p></div></div>
-    <div class="statsrow"><div><b>${moments.length}</b>moments</div><div><b>1.2k</b>friends</div><div><b>${posts.reduce((a, p) => a + p.likes, 0)}</b>likes</div></div>
+    <div class="prof-top">${avatar(ME.handle)}<div><h2>${ME.name}</h2><p>@${ME.handle} · Tel Aviv</p><p>${idLocked ? 'Identity locked' : 'Identity in training'} · Realistic style</p></div></div>
+    <div class="statsrow"><div><b>${moments.length}</b>moments</div><div><b>${FRIENDS.length}</b>friends</div><div><b>${posts.filter(p => (p.by || ME.handle) === ME.handle).reduce((a, p) => a + p.likes, 0)}</b>likes</div></div>
     <p class="lbl">Identity base</p>
-    <div class="idpair"><figure><img src="${ME.source}" alt="Source photo"><figcaption>Source</figcaption></figure><figure><img src="${ME.identity}" alt="AI identity"><figcaption>Locked identity</figcaption></figure></div>
+    <div class="idpair"><figure><img src="${ME.source}" alt="Source photo"><figcaption>Source</figcaption></figure>${idLocked ? `<figure><img src="${ME.identity}" alt="AI identity"><figcaption>Locked identity</figcaption></figure>`
+      : `<figure style="display:grid;place-items:center;background:var(--panel);border:1px dashed var(--line2);text-align:center;padding:12px;font-size:13px;color:var(--ink2)">Identity in training<br>Your AI portrait appears here</figure>`}</div>
     <p class="lbl">Moments</p>
-    <div class="gridm">${moments.map(p => `<img src="${p.img}" alt="${esc(p.status)}" loading="lazy">`).join('')}</div>
+    ${moments.length ? `<div class="gridm">${moments.map(p => `<img src="${p.img}" alt="${esc(p.status)}" loading="lazy">`).join('')}</div>`
+      : `<p class="note">No moments yet. Your first ones are being created: ramen in Japan, and coffee with @gadi.</p>`}
   </div>`;
 }
 
@@ -286,27 +300,27 @@ function render() {
 /* ---------- create + simulated generation ---------- */
 function match(text) {
   const t = text.trim();
-  return available.find(s => s.status === t) || available.find(s => s.keys.test(t)) || null;
+  return mine().find(s => s.status === t) || mine().find(s => s.keys.test(t)) || null;
 }
 function openCreate() {
   const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', 'Create a moment');
   let outfit = 'leather';
   sh.innerHTML = `<div class="sheet-h"><button type="button" data-x>Cancel</button><h2>New moment</h2><span style="width:48px"></span></div>
     <div class="body">
-      <div class="idcard"><img src="${ME.identity}" alt=""><div><b>@${ME.handle}</b><span>✓ Identity locked · ${engine}</span></div></div>
+      <div class="idcard"><img src="${ME.avatar}" alt=""><div><b>@${ME.handle}</b><span${idLocked ? '' : ' style="color:var(--gold)"'}>${idLocked ? '✓ Identity locked' : 'Identity in training'} · ${engine}</span></div></div>
       <textarea id="st" maxlength="280" placeholder="What are you doing right now? Where?"></textarea>
       <p class="lbl">Try</p>
-      <div class="chips" id="sug">${available.map(s => `<button type="button" data-s="${s.id}">${s.chip}</button>`).join('')}</div>
+      <div class="chips" id="sug">${mine().map(s => `<button type="button" data-s="${s.id}">${s.chip}</button>`).join('')}${SCENES.filter(s => !s.by && ['japan', 'gadi'].includes(s.id) && !available.includes(s)).map(s => `<button type="button" disabled style="opacity:.55">${s.chip} · soon</button>`).join('')}</div>
       <p class="lbl">Outfit</p>
       <div class="chips" id="out">${Object.entries(OUTFITS).map(([k, v]) => `<button type="button" data-o="${k}" aria-pressed="${k === outfit}">${v}</button>`).join('')}</div>
-      <button type="button" class="go" id="gen">✨ Generate with ${engine}</button>
-      <p class="note" id="hint"></p>
+      <button type="button" class="go" id="gen"${mine().length ? '' : ' disabled'}>✨ Generate with ${engine}</button>
+      <p class="note" id="hint">${mine().length ? '' : 'Your first moments are being created. They show up here as soon as they are ready.'}</p>
     </div>`;
   $('#app').append(sh);
   const st = sh.querySelector('#st');
   const setOutfit = o => { outfit = o; sh.querySelectorAll('#out button').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === o)); };
   sh.querySelector('[data-x]').onclick = () => sh.remove();
-  sh.querySelector('#sug').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; const s = available.find(x => x.id === b.dataset.s); st.value = s.status; if (s.outfit) setOutfit(s.outfit); };
+  sh.querySelector('#sug').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; const s = mine().find(x => x.id === b.dataset.s); st.value = s.status; if (s.outfit) setOutfit(s.outfit); };
   sh.querySelector('#out').onclick = e => { const b = e.target.closest('[data-o]'); if (b) setOutfit(b.dataset.o); };
   sh.querySelector('#gen').onclick = () => {
     const text = st.value.trim();
@@ -348,7 +362,7 @@ async function generate(sh, text, scene, outfit) {
     <button type="button" class="go" id="post">Post to feed</button>
     <button type="button" class="ghost" id="again">Try another</button>`);
   g.querySelector('#post').onclick = () => {
-    posts.unshift({ kind: 'moment', img: scene.img, status: text, with: scene.with, place: scene.place, engine, n: sceneNo++, secs, t: Date.now(), likes: 0, comments: 0, liked: false, fresh: true });
+    posts.unshift({ kind: 'moment', by: ME.handle, img: scene.img, status: text, with: scene.with, place: scene.place, engine, n: sceneNo++, secs, t: Date.now(), likes: 0, comments: 0, liked: false, fresh: true });
     sh.remove(); tab = 'feed'; render(); toast('Posted. Your friends can see it now.');
   };
   g.querySelector('#again').onclick = () => { sh.remove(); openCreate(); };
@@ -376,9 +390,13 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') document.que
 (async () => {
   const ok = await Promise.all(SCENES.map(s => exists(s.img)));
   available = SCENES.filter((_, i) => ok[i]);
+  idLocked = await exists(ME.identity);
+  if (!idLocked) ME.identity = null;
   const H = 3600e3;
-  available.slice(0, 4).forEach((s, i) => posts.push({ kind: 'moment', img: s.img, status: s.status, with: s.with, place: s.place, engine: i % 2 ? 'Midjourney v7' : 'Nano Banana', n: sceneNo - 1 - i, t: Date.now() - (i + 1) * 5 * H, likes: 48 + i * 17, comments: 6 + i * 3, liked: false, secs: (5.8 + i * 0.7).toFixed(1) }));
-  posts.push({ kind: 'identity', status: 'New identity unlocked ✨ Same me, any moment.', engine: 'Nano Banana', n: 1, t: Date.now() - 52 * H, likes: 213, comments: 41, liked: false });
+  available.slice(0, 5).forEach((s, i) => posts.push({ kind: 'moment', by: s.by || ME.handle, img: s.img, status: s.status, with: s.with, place: s.place, engine: i % 2 ? 'Midjourney v7' : 'Nano Banana', n: sceneNo - 1 - i, t: Date.now() - (i + 1) * 5 * H, likes: 48 + i * 17, comments: 6 + i * 3, liked: false, secs: (5.8 + i * 0.7).toFixed(1) }));
+  posts.push({ kind: 'joined', by: ME.handle, status: 'Just joined ImaginePPL. Training my AI identity now ✨', t: Date.now() - 2 * H, likes: 27, comments: 9, liked: false });
+  posts.push({ kind: 'identity', by: 'maya.levi', status: 'New identity unlocked ✨ Same me, any moment.', engine: 'Nano Banana', n: 1, t: Date.now() - 52 * H, likes: 213, comments: 41, liked: false });
+  posts.sort((a, b) => b.t - a.t);
   render();
 })();
 </script>

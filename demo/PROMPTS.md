@@ -1,11 +1,11 @@
 # Images for the social demo
 
 The demo shows only scenes whose image exists in `demo/img/`. Today only `cafe.jpg` exists.
-To add a scene: open the Gemini app (Nano Banana, free), attach `demo/img/identity.jpg` as the reference,
+To add a scene: open the Gemini app (Nano Banana, free), attach `demo/img/koral-source.jpg` (or `koral-identity.jpg` once it exists) as the reference,
 paste the prompt, download the result and save it under the file name below. No code change is needed.
 
 Start every prompt with:
-> Use the attached photo as the identity reference. Create a photorealistic, candid photo of exactly this woman: same face, hair, skin tone and age. Vertical 4:5, natural light, shot on a 50mm lens, no text, no watermark.
+> Use the attached photo as the identity reference. Create a photorealistic, candid photo of exactly this woman: same face, curly dark hair, skin tone and age. Vertical 4:5, natural light, shot on a 50mm lens, no text, no watermark.
 
 | File | Prompt (add after the line above) |
 |---|---|
@@ -25,3 +25,7 @@ Start every prompt with:
 | `gadi.jpg` | Image 1 is her, image 2 is her friend. Both of them sit at a café table in Tel Aviv with coffee, talking business and laughing, both fully dressed in smart casual clothes. Keep both faces identical to the references. | Her photo + a face photo of the friend |
 
 Tip: give the model a clear, well-lit face photo of each person. A face crop is enough, and the model invents the clothes.
+
+## Profile identity
+
+`koral-identity.jpg`: attach `koral-source.jpg` and ask for "a clean identity reference portrait of the same woman: head and upper torso, facing the camera, natural smile, simple neutral top, softly blurred bright interior, photorealistic, square". When the file exists, the profile switches to "Identity locked".
